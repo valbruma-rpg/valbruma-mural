@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070c12">
-  <meta name="description" content="Mural da Fama de Valbruma — crônicas, heróis, clãs e relíquias de um reino esquecido.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070c12" />
+  <meta name="description" content="Mural da Fama de Valbruma — crônicas, heróis, clãs e relíquias de um reino esquecido." />
   <title>Mural da Fama de Valbruma</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -30,9 +30,9 @@
       }
     };
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -192,7 +192,7 @@
     <div class="flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-3" aria-label="Valbruma, início" data-nav="inicio">
         <div class="w-11 h-11 rounded border-2 border-amber-400/60 bg-stoneink flex items-center justify-center text-amber-300 shadow-glow overflow-hidden">
-          <img src="img/logo.png" alt="Valbruma" class="w-9 h-9 object-contain pixel-art" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <img src="img/logo.png" alt="Valbruma" class="w-9 h-9 object-contain pixel-art" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
           <i data-lucide="crown" class="w-6 h-6 hidden"></i>
         </div>
         <div>
@@ -207,7 +207,7 @@
 
     <div class="text-center py-10 sm:py-14">
       <div class="eyebrow mb-4">✦ Registro oficial das eras ✦</div>
-      <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#f2ead8]">Mural da Fama<br class="sm:hidden"> de Valbruma</h1>
+      <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#f2ead8]">Mural da Fama<br class="sm:hidden" /> de Valbruma</h1>
       <p class="max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-7 text-slate-300/85">Onde os feitos atravessam os séculos, os nomes resistem à névoa e cada palavra encontra seu lugar na eternidade.</p>
       <div class="flex items-center justify-center gap-3 mt-6"><span class="gold-line w-14"></span><i data-lucide="swords" class="w-4 h-4 text-amber-400"></i><span class="gold-line w-14"></span></div>
     </div>
@@ -235,33 +235,76 @@
       <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
       <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-5">
         <div class="stone-panel p-5 sm:p-6">
-          <div class="flex items-center justify-between mb-5"><div><div class="eyebrow">Ecos recentes</div><h3 class="font-cinzel text-xl text-parchment mt-1">Últimas inscrições</h3></div><i data-lucide="scroll-text" class="w-6 h-6 text-cyan-300"></i></div>
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <div class="eyebrow">Ecos recentes</div>
+              <h3 class="font-cinzel text-xl text-parchment mt-1">Últimas inscrições</h3>
+            </div>
+            <i data-lucide="scroll-text" class="w-6 h-6 text-cyan-300"></i>
+          </div>
           <div id="recentMessages" class="space-y-3"></div>
           <button class="text-amber-300 text-xs mt-5 hover:text-amber-200" data-go="altar">Ler todas as crônicas →</button>
         </div>
         <div class="stone-panel p-5 sm:p-6">
-          <div class="eyebrow">O legado permanece</div><h3 class="font-cinzel text-xl text-parchment mt-1 mb-4">Em destaque</h3>
+          <div class="eyebrow">O legado permanece</div>
+          <h3 class="font-cinzel text-xl text-parchment mt-1 mb-4">Em destaque</h3>
           <div id="featuredHero"></div>
         </div>
       </div>
     </section>
 
     <section id="view-herois" class="view hidden space-y-6">
-      <div><div class="eyebrow">Nomes que desafiaram a névoa</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Heróis &amp; Lendas</h2><p class="text-slate-400 text-sm mt-2">Os feitos daqueles cuja coragem se tornou parte do reino.</p></div>
+      <div>
+        <div class="eyebrow">Nomes que desafiaram a névoa</div>
+        <h2 class="font-cinzel text-3xl text-parchment mt-2">Heróis &amp; Lendas</h2>
+        <p class="text-slate-400 text-sm mt-2">Os feitos daqueles cuja coragem se tornou parte do reino.</p>
+      </div>
       <div class="stone-panel p-4 grid sm:grid-cols-[1fr_220px] gap-3">
-        <label class="relative"><span class="sr-only">Buscar herói</span><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400"></i><input id="heroSearch" class="field pl-9" placeholder="Buscar por nome, clã ou feito..."></label>
+        <label class="relative">
+          <span class="sr-only">Buscar herói</span>
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400"></i>
+          <input id="heroSearch" class="field pl-9" placeholder="Buscar por nome, clã ou feito..." />
+        </label>
         <select id="heroFilter" class="field" aria-label="Filtrar por classe"><option value="">Todas as classes</option></select>
       </div>
       <div id="heroGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
     <section id="view-clans" class="view hidden space-y-6">
-      <div><div class="eyebrow">Estandartes sob o mesmo juramento</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Clãs &amp; Guildas</h2><p class="text-slate-400 text-sm mt-2">Companhias unidas por sangue, propósito ou promessa.</p></div>
+      <div>
+        <div class="eyebrow">Estandartes sob o mesmo juramento</div>
+        <h2 class="font-cinzel text-3xl text-parchment mt-2">Clãs &amp; Guildas</h2>
+        <p class="text-slate-400 text-sm mt-2">Companhias unidas por sangue, propósito ou promessa.</p>
+      </div>
       <div id="clanGrid" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
     <section id="view-reliquias" class="view hidden space-y-6">
-      <div><div class="eyebrow">Vestígios de eras esquecidas</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Relíquias &amp; Artefatos</h2><p class="text-slate-400 text-sm mt-2">Objetos cujo poder cobra sempre um preço.</p></div>
+      <div>
+        <div class="eyebrow">Vestígios de eras esquecidas</div>
+        <h2 class="font-cinzel text-3xl text-parchment mt-2">Relíquias &amp; Artefatos</h2>
+        <p class="text-slate-400 text-sm mt-2">Objetos cujo poder cobra sempre um preço.</p>
+      </div>
       <div id="relicGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
   </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-slate-400 text-xs">
+    &copy; 2026 Mural da Fama de Valbruma. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // Exemplo simples para alternar abas (opcional)
+    document.querySelectorAll('button[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.getAttribute('data-tab');
+        document.querySelectorAll('section.view').forEach(section => {
+          section.classList.toggle('hidden', section.id !== 'view-' + tab);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

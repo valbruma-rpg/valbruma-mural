@@ -1,2092 +1,483 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mural da Fama de Valbruma — Crônicas de Pedraclara</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="Mural da Fama de Valbruma — crônicas, heróis, clãs e relíquias de um reino esquecido.">
+  <title>Mural da Fama de Valbruma</title>
+
+  <!-- Tailwind via CDN: ideal para hospedagem estática no GitHub Pages. -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fontes temáticas: Cinzel (medieval), Silkscreen (pixel-art nítida) e Inter (leitura limpa) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <!-- Ícones Lucide -->
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            medieval: ['Cinzel', 'serif'],
-            pixel: ['Silkscreen', 'monospace'],
-            sans: ['Inter', 'sans-serif'],
-          },
           colors: {
-            bruma: {
-              950: '#090a0d',
-              900: '#0f1217',
-              800: '#171c24',
-              700: '#222936',
-              600: '#333e52',
-            },
-            lanterna: {
-              300: '#fde68a',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
-            }
+            void: '#100f0e', stoneink: '#191715', slatewood: '#24211e',
+            parchment: '#d9c9a7', mutedgold: '#b89a60', ember: '#8f583f',
+            emeralddeep: '#315b4b', wine: '#642f37'
           },
-          animation: {
-            'fog-slow': 'fogDrift 28s ease-in-out infinite alternate',
-            'fog-fast': 'fogDriftReverse 20s ease-in-out infinite alternate',
-            'lantern-pulse': 'lanternGlow 3.5s ease-in-out infinite',
-            'float': 'floatSlow 4s ease-in-out infinite',
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            reading: ['Inter', 'sans-serif']
           },
-          keyframes: {
-            fogDrift: {
-              '0%': { transform: 'translate3d(-4%, 0, 0) scale(1.05)' },
-              '100%': { transform: 'translate3d(4%, -2%, 0) scale(1.12)' },
-            },
-            fogDriftReverse: {
-              '0%': { transform: 'translate3d(3%, 1%, 0) scale(1.08)' },
-              '100%': { transform: 'translate3d(-5%, -1%, 0) scale(1.02)' },
-            },
-            lanternGlow: {
-              '0%, 100%': { opacity: '0.75', filter: 'drop-shadow(0 0 10px rgba(245, 158, 11, 0.55))' },
-              '50%': { opacity: '1', filter: 'drop-shadow(0 0 22px rgba(251, 191, 36, 0.9))' },
-            },
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-5px)' },
-            }
+          boxShadow: {
+            glow: '0 0 30px rgba(184,154,96,.10)',
+            insetstone: 'inset 0 1px 0 rgba(255,255,255,.04)'
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    /* Estilização customizada para atmosfera de Valbruma e Pixel-Art refinado */
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #090a0d;
-      color: #e2e8f0;
-      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(125,91,52,.16), transparent 48%),
+        radial-gradient(ellipse at 100% 55%, rgba(66,39,39,.10), transparent 35%),
+        #100f0e;
+      color: #e7ddc9;
+      font-family: Inter, sans-serif;
+      min-height: 100vh;
     }
-
-    /* Textura sutil de granulação / pedra antiga */
-    .stone-surface {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-      background-size: 20px 20px;
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.12; z-index:-1;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
     }
-
-    /* Camadas de Bruma no fundo */
-    .mist-layer-1 {
-      background: radial-gradient(ellipse at 20% 25%, rgba(148, 163, 184, 0.09) 0%, transparent 55%),
-                  radial-gradient(ellipse at 80% 40%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+    .font-cinzel { font-family: Cinzel, serif; }
+    .stone-panel {
+      background: linear-gradient(145deg, rgba(39,35,30,.96), rgba(23,21,19,.98));
+      border: 1px solid rgba(184,154,96,.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 18px 45px rgba(0,0,0,.20);
     }
-    .mist-layer-2 {
-      background: radial-gradient(ellipse at 50% 75%, rgba(100, 116, 139, 0.11) 0%, transparent 60%),
-                  radial-gradient(ellipse at 15% 85%, rgba(217, 119, 6, 0.05) 0%, transparent 45%);
-    }
-
-    /* Bordas ornamentadas estilo grimório / pixel frame */
-    .ornate-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(23, 28, 36, 0.92) 0%, rgba(15, 18, 23, 0.96) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.22);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(251, 191, 36, 0.12);
-    }
-
-    .ornate-card::before, .ornate-card::after {
-      content: '';
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-color: rgba(251, 191, 36, 0.55);
-      pointer-events: none;
-    }
-    .ornate-card::before {
-      top: -1px;
-      left: -1px;
-      border-top: 2px solid;
-      border-left: 2px solid;
-      border-top-left-radius: 6px;
-    }
-    .ornate-card::after {
-      bottom: -1px;
-      right: -1px;
-      border-bottom: 2px solid;
-      border-right: 2px solid;
-      border-bottom-right-radius: 6px;
-    }
-
-    .pixel-border {
-      box-shadow:
-        0 -2px 0 0 rgba(245, 158, 11, 0.35),
-        0 2px 0 0 rgba(245, 158, 11, 0.35),
-        -2px 0 0 0 rgba(245, 158, 11, 0.35),
-        2px 0 0 0 rgba(245, 158, 11, 0.35);
-    }
-
-    /* Scrollbar discreta */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090a0d;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #222936;
-      border-radius: 4px;
-      border: 1px solid rgba(245, 158, 11, 0.25);
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #333e52;
-    }
-
-    /* Pixel art rendering helper */
-    .pixel-art {
-      image-rendering: pixelated;
-    }
+    .gold-line { height:1px; background:linear-gradient(90deg, transparent, rgba(184,154,96,.65), transparent); }
+    .nav-btn { color:#a99d88; border:1px solid transparent; transition:.2s ease; }
+    .nav-btn:hover, .nav-btn.active { color:#f0d9a7; background:rgba(184,154,96,.10); border-color:rgba(184,154,96,.28); }
+    .btn-gold { background:linear-gradient(135deg,#b99b63,#80653d); color:#17130e; font-weight:700; transition:.2s; }
+    .btn-gold:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .btn-muted { border:1px solid rgba(184,154,96,.28); background:rgba(255,255,255,.035); color:#d8c9ab; }
+    .btn-muted:hover { background:rgba(184,154,96,.12); }
+    .field { width:100%; background:#12110f; border:1px solid #514638; color:#eee2cb; border-radius:10px; padding:11px 13px; outline:none; }
+    .field:focus { border-color:#b89a60; box-shadow:0 0 0 3px rgba(184,154,96,.12); }
+    .field::placeholder { color:#807666; }
+    .eyebrow { letter-spacing:.22em; text-transform:uppercase; color:#b89a60; font-size:.68rem; font-weight:700; }
+    .card-hover { transition:transform .2s,border-color .2s; }
+    .card-hover:hover { transform:translateY(-3px); border-color:rgba(184,154,96,.48); }
+    .rarity-comum { background:#514c43;color:#e5dccb; }
+    .rarity-raro { background:#244d55;color:#b9e7ed; }
+    .rarity-épico { background:#49305f;color:#e0c3ff; }
+    .rarity-lendário { background:#70501f;color:#ffe0a0; }
+    .toast { animation:toastIn .25s ease-out; }
+    @keyframes toastIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .modal-backdrop { background:rgba(0,0,0,.78); backdrop-filter:blur(7px); }
+    .rune { color:#806d4d; }
+    button:focus-visible, a:focus-visible { outline:2px solid #d8b979; outline-offset:3px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 stone-surface relative">
-
-  <!-- Camadas de Bruma Animada de Fundo -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="absolute inset-0 mist-layer-1 animate-fog-slow"></div>
-    <div class="absolute inset-0 mist-layer-2 animate-fog-fast"></div>
-    <!-- Partículas de brasa/luz de Pedraclara -->
-    <canvas id="emberCanvas" class="w-full h-full opacity-55"></canvas>
-  </div>
-
-  <!-- Notificação Toast Flutuante -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Barra Superior de Navegação & Ações Rápidas -->
-  <nav class="relative z-30 border-b border-amber-500/15 bg-bruma-950/85 backdrop-blur-md sticky top-0">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="relative flex items-center gap-3">
-        <!-- Botão da Lanterna de Pedraclara (abre/fecha menu de abas) -->
-        <button id="lanternMenuBtn" onclick="toggleLanternMenu()" title="Abrir navegação das abas" aria-expanded="false"
-                class="w-10 h-10 rounded-lg bg-bruma-800 hover:bg-bruma-700 border border-amber-500/40 hover:border-amber-400 flex items-center justify-center animate-lantern-pulse shrink-0 transition cursor-pointer">
-          <svg class="w-6 h-6 pixel-art" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="1" width="4" height="1" fill="#94a3b8"/>
-            <rect x="5" y="2" width="6" height="2" fill="#475569"/>
-            <rect x="4" y="4" width="8" height="1" fill="#d97706"/>
-            <rect x="4" y="5" width="1" height="7" fill="#64748b"/>
-            <rect x="11" y="5" width="1" height="7" fill="#64748b"/>
-            <rect x="5" y="5" width="6" height="7" fill="#f59e0b" fill-opacity="0.35"/>
-            <rect x="7" y="6" width="2" height="4" fill="#fef08a"/>
-            <rect x="6" y="7" width="4" height="3" fill="#fbbf24"/>
-            <rect x="3" y="12" width="10" height="2" fill="#334155"/>
-            <rect x="5" y="14" width="6" height="1" fill="#1e293b"/>
-          </svg>
-        </button>
+<body>
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 pt-7">
+    <div class="flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3" aria-label="Valbruma, início" data-nav="inicio">
+        <div class="w-11 h-11 rounded-xl border border-amber-700/50 bg-stoneink flex items-center justify-center text-amber-300 shadow-glow">
+          <i data-lucide="crown" class="w-6 h-6"></i>
+        </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="font-medieval font-bold text-amber-400 tracking-wider text-sm sm:text-base">VALBRUMA</span>
-            <span class="hidden sm:inline-block font-pixel text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">PEDRACLARA</span>
-          </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Clique na lanterna para navegar entre as abas</p>
+          <div class="font-cinzel text-sm sm:text-base font-bold tracking-[.16em] text-parchment">VALBRUMA</div>
+          <div class="text-[9px] tracking-[.25em] uppercase text-stone-500">Crônicas do reino</div>
         </div>
-
-        <!-- Menu Dropdown das Abas (aberto ao clicar na lanterna) -->
-        <div id="lanternDropdownMenu" class="hidden absolute top-14 left-0 w-64 sm:w-72 ornate-card rounded-2xl p-2 shadow-2xl border-amber-500/40 bg-bruma-950/95 backdrop-blur-md z-50" role="menu">
-          <div class="px-3 py-2 border-b border-slate-800/90 mb-1.5 flex items-center justify-between">
-            <span class="font-pixel text-[10px] text-amber-400 uppercase tracking-wider">Arquivos do Mural</span>
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-          </div>
-          <div class="flex flex-col gap-1">
-            <button onclick="switchTab('home'); closeLanternMenu();" id="tab-home"
-                    class="tab-btn active-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medieval font-bold text-xs sm:text-sm tracking-wide border transition cursor-pointer text-left">
-              <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
-              <span>Início • Apresentação</span>
-            </button>
-
-            <button onclick="switchTab('rankings'); closeLanternMenu();" id="tab-rankings"
-                    class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medieval font-bold text-xs sm:text-sm tracking-wide border transition cursor-pointer text-left">
-              <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
-              <span>Lendas & Rankings</span>
-            </button>
-
-            <button onclick="switchTab('stories'); closeLanternMenu();" id="tab-stories"
-                    class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medieval font-bold text-xs sm:text-sm tracking-wide border transition cursor-pointer text-left">
-              <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
-              <span>Crônicas & Histórias</span>
-            </button>
-
-            <button onclick="switchTab('relics'); closeLanternMenu();" id="tab-relics"
-                    class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medieval font-bold text-xs sm:text-sm tracking-wide border transition cursor-pointer text-left">
-              <i data-lucide="gem" class="w-4 h-4 shrink-0"></i>
-              <span>Itens Únicos (1/1)</span>
-            </button>
-
-            <button onclick="switchTab('clans'); closeLanternMenu();" id="tab-clans"
-                    class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medieval font-bold text-xs sm:text-sm tracking-wide border transition cursor-pointer text-left">
-              <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
-              <span>Clãs</span>
-            </button>
-
-            <button onclick="switchTab('founders'); closeLanternMenu();" id="tab-founders"
-                    class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medieval font-bold text-xs sm:text-sm tracking-wide border transition cursor-pointer text-left">
-              <i data-lucide="flame" class="w-4 h-4 shrink-0"></i>
-              <span>Fundadores</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="https://valbruma.com" target="_blank" rel="noopener noreferrer"
-           class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-amber-300 px-3 py-2 rounded-lg border border-slate-700/80 hover:border-amber-500/40 bg-bruma-900/70 transition">
-          <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-400"></i>
-          Portal Oficial
-        </a>
-        <!-- Botão de Login / Status da Conta Admin -->
-        <button id="authStatusBtn" onclick="handleAuthButtonClick()"
-                class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg bg-bruma-900 hover:bg-bruma-800 border border-slate-700/80 hover:border-amber-500/40 text-slate-200 transition cursor-pointer">
-          <i data-lucide="lock" class="w-4 h-4 text-amber-400"></i>
-          <span id="authStatusText">Entrar</span>
-        </button>
-        <button id="manageMuralBtn" onclick="openManageModal()"
-                class="hidden items-center gap-2 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-bruma-950 shadow-lg shadow-amber-950/50 transition cursor-pointer">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Gerenciar Mural</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Cabeçalho Épico -->
-  <header class="relative z-10 pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-pixel text-[10px] sm:text-xs mb-4">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-        ARQUIVOS ETERNOS DA CIDADELA
-      </div>
-      <h1 class="font-medieval font-black text-3xl sm:text-5xl lg:text-[52px] leading-tight tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 drop-shadow-[0_4px_20px_rgba(245,158,11,0.22)]">
-        Mural da Fama de Valbruma
-      </h1>
-      <p class="font-medieval text-base sm:text-xl text-amber-200/80 tracking-widest uppercase mt-1">
-        — Crônicas de Pedraclara —
-      </p>
-      <p class="mt-4 text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto">
-        Onde a bruma engole os fracos, apenas a chama das lanternas preserva os nomes daqueles que abateram colossos ancestrais, empunharam relíquias únicas e ergueram estandartes sobre as muralhas de Pedraclara.
-      </p>
+      </a>
+      <button id="adminShortcut" class="btn-muted rounded-lg px-3 py-2 text-xs flex items-center gap-2" aria-label="Abrir gerenciamento">
+        <i data-lucide="shield" class="w-4 h-4"></i><span class="hidden sm:inline">Gerenciar mural</span><span class="sm:hidden">Admin</span>
+      </button>
     </div>
 
-    <!-- Elementos do Mural (ocultos na tela inicial de apresentação) -->
-    <div id="muralHeaderControls" class="hidden">
-      <!-- Cartões Rápidos de Estatísticas do Reino -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-8">
-        <div class="ornate-card rounded-xl p-4 flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-            <i data-lucide="crown" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400">Lendas Registradas</p>
-            <p id="statTotalHeroes" class="font-pixel text-lg sm:text-xl text-amber-300 mt-0.5">0</p>
-          </div>
-        </div>
-
-        <div class="ornate-card rounded-xl p-4 flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300 shrink-0">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400">Itens Únicos Encontrados</p>
-            <p id="statTotalRelics" class="font-pixel text-lg sm:text-xl text-purple-300 mt-0.5">0</p>
-          </div>
-        </div>
-
-        <div class="ornate-card rounded-xl p-4 flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-            <i data-lucide="flame" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400">Lanternas Fundadoras</p>
-            <p class="font-pixel text-lg sm:text-xl text-emerald-300 mt-0.5">250 / 250</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Barra de Pesquisa e Filtro por Classe -->
-      <div class="mt-8 ornate-card rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-          <!-- Input de Busca -->
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-amber-400/80 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="Buscar herói, clã, relíquia ou número da lanterna (ex: #001)..."
-              class="w-full bg-bruma-950/90 border border-slate-700/80 focus:border-amber-500/70 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition"
-            />
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-300 p-1">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-          </div>
-
-          <!-- Filtro de Classes (6 Classes de Valbruma + Todas) -->
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="classFilterContainer">
-            <!-- Gerado via JS -->
-          </div>
-        </div>
-      </div>
+    <div class="text-center py-10 sm:py-14">
+      <div class="eyebrow mb-4">✦ Registro oficial das eras ✦</div>
+      <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#ead8b5]">Mural da Fama<br class="sm:hidden"> de Valbruma</h1>
+      <p class="max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-7 text-stone-400">Onde os feitos atravessam os séculos, os nomes resistem à névoa e cada palavra encontra seu lugar na eternidade.</p>
+      <div class="flex items-center justify-center gap-3 mt-6"><span class="gold-line w-14"></span><i data-lucide="swords" class="w-4 h-4 text-amber-600"></i><span class="gold-line w-14"></span></div>
     </div>
+
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pb-5" aria-label="Navegação principal">
+      <button class="nav-btn active rounded-xl px-3 py-3 text-xs sm:text-sm flex items-center justify-center gap-2" data-tab="inicio"><i data-lucide="castle" class="w-4 h-4"></i> Início</button>
+      <button class="nav-btn rounded-xl px-3 py-3 text-xs sm:text-sm flex items-center justify-center gap-2" data-tab="herois"><i data-lucide="swords" class="w-4 h-4"></i> Heróis</button>
+      <button class="nav-btn rounded-xl px-3 py-3 text-xs sm:text-sm flex items-center justify-center gap-2" data-tab="clans"><i data-lucide="flag" class="w-4 h-4"></i> Clãs</button>
+      <button class="nav-btn rounded-xl px-3 py-3 text-xs sm:text-sm flex items-center justify-center gap-2" data-tab="reliquias"><i data-lucide="gem" class="w-4 h-4"></i> Relíquias</button>
+      <button class="nav-btn rounded-xl px-3 py-3 text-xs sm:text-sm flex items-center justify-center gap-2 col-span-2 sm:col-span-1"><span data-tab="altar" class="contents"><i data-lucide="book-open" class="w-4 h-4"></i> Chat do Altar</span></button>
+    </nav>
   </header>
 
-  <!-- Conteúdo Principal das Abas -->
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-
-    <!-- ==================== ABA 0: INÍCIO / APRESENTAÇÃO PARA NOVOS JOGADORES ==================== -->
-    <section id="section-home" class="space-y-8">
-      <!-- Banner de Boas-Vindas -->
-      <div class="ornate-card rounded-2xl p-6 sm:p-10 bg-gradient-to-br from-bruma-900 via-bruma-950 to-amber-950/25">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-pixel text-[10px] mb-4">
-            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-            GUIA DO NOVO AVENTUREIRO
-          </div>
-          <h2 class="font-medieval font-black text-2xl sm:text-4xl text-amber-200 leading-tight">
-            Bem-vindo a Valbruma: Onde a Lanterna Mantém a Bruma Afastada
-          </h2>
-          <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <strong class="text-amber-300">Valbruma</strong> é um MMORPG de fantasia sombria em pixel-art inspirado no folclore brasileiro. Você começa sua jornada sob as muralhas de <strong class="text-slate-100">Pedraclara</strong> — o último bastião de luz — e precisa explorar terras tomadas pela névoa, forjar alianças, conquistar relíquias únicas e gravar seu nome neste Mural da Fama.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button onclick="switchTab('rankings')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-bruma-950 font-bold text-sm shadow-lg shadow-amber-950/50 transition cursor-pointer">
-              <i data-lucide="trophy" class="w-4 h-4"></i>
-              Ver Ranking de Lendas
-            </button>
-            <button onclick="switchTab('stories')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bruma-900 hover:bg-bruma-800 border border-amber-500/40 text-amber-300 font-semibold text-sm transition cursor-pointer">
-              <i data-lucide="book-open" class="w-4 h-4"></i>
-              Ler Crônicas dos Jogadores
-            </button>
-            <a href="https://valbruma.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bruma-950 hover:bg-bruma-800 border border-slate-700 text-slate-200 font-semibold text-sm transition">
-              <i data-lucide="external-link" class="w-4 h-4 text-amber-400"></i>
-              Acessar Portal Oficial
-            </a>
-          </div>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+    <section id="view-inicio" class="view space-y-8">
+      <div class="stone-panel rounded-2xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-8 -top-10 opacity-[.06]"><i data-lucide="crown" class="w-64 h-64"></i></div>
+        <div class="relative">
+          <div class="eyebrow">A memória de Valbruma</div>
+          <h2 class="font-cinzel text-2xl sm:text-3xl text-parchment mt-2">A história é escrita pelos que ousam.</h2>
+          <p class="text-stone-400 text-sm leading-7 mt-3 max-w-3xl">Sob as torres antigas, o Conselho mantém este registro para que nenhum juramento, conquista ou sacrifício seja apagado. Explore os nomes gravados em pedra e deixe sua própria crônica no Altar da Fama.</p>
+          <button class="btn-gold rounded-lg px-5 py-3 mt-6 text-sm inline-flex items-center gap-2" data-go="altar">Deixar uma inscrição <i data-lucide="arrow-up-right" class="w-4 h-4"></i></button>
         </div>
       </div>
-
-      <!-- Os 3 Pilares do Jogo -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="ornate-card rounded-2xl p-6">
-          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 mb-4">
-            <i data-lucide="flame" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-medieval font-bold text-lg text-amber-200">Exploração & Sobrevivência</h3>
-          <p class="text-sm text-slate-300/90 mt-2 leading-relaxed">
-            Aventure-se por regiões sombrias envoltas em névoa densa, enfrente criaturas do folclore e descubra segredos escondidos além dos portões de Pedraclara.
-          </p>
+      <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-5">
+        <div class="stone-panel rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-5"><div><div class="eyebrow">Ecos recentes</div><h3 class="font-cinzel text-xl text-parchment mt-1">Últimas inscrições</h3></div><i data-lucide="scroll-text" class="w-6 h-6 text-amber-700"></i></div>
+          <div id="recentMessages" class="space-y-3"></div>
+          <button class="text-amber-300 text-xs mt-5 hover:text-amber-200" data-go="altar">Ler todas as crônicas →</button>
         </div>
-
-        <div class="ornate-card rounded-2xl p-6">
-          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/35 flex items-center justify-center text-purple-300 mb-4">
-            <i data-lucide="gem" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-medieval font-bold text-lg text-amber-200">Itens Únicos (1/1)</h3>
-          <p class="text-sm text-slate-300/90 mt-2 leading-relaxed">
-            Relíquias raríssimas e únicas existem em todo o reino. Quem tiver a coragem e a sorte de encontrá-las tem seu nome eternizado no Hall dos Descobridores.
-          </p>
-        </div>
-
-        <div class="ornate-card rounded-2xl p-6">
-          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 mb-4">
-            <i data-lucide="shield" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-medieval font-bold text-lg text-amber-200">Clãs & Honra 1v1</h3>
-          <p class="text-sm text-slate-300/90 mt-2 leading-relaxed">
-            Reúna aliados para fundar ou integrar um clã, disputar cercos territoriais e provar sua força nos duelos ranqueados da Arena 1v1.
-          </p>
-        </div>
-      </div>
-
-      <!-- As 6 Classes Iniciais -->
-      <div class="ornate-card rounded-2xl p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
-          <div>
-            <span class="font-pixel text-[10px] text-amber-400 uppercase tracking-widest">Escolha seu Caminho</span>
-            <h3 class="font-medieval font-bold text-xl text-amber-200 mt-0.5">As 6 Classes de Valbruma</h3>
-          </div>
-          <p class="text-xs text-slate-400">Use a lanterna no topo esquerdo para navegar pelo Mural</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
-          <div class="p-4 rounded-xl bg-bruma-950/80 border border-red-500/25">
-            <div class="flex items-center gap-2 text-red-400 font-medieval font-bold">
-              <i data-lucide="sword" class="w-4 h-4"></i> Guerreiro
-            </div>
-            <p class="text-xs text-slate-300/90 mt-1.5">Linha de frente implacável, mestre em armaduras pesadas e combate corpo a corpo.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-bruma-950/80 border border-purple-500/25">
-            <div class="flex items-center gap-2 text-purple-400 font-medieval font-bold">
-              <i data-lucide="eye-off" class="w-4 h-4"></i> Ladino
-            </div>
-            <p class="text-xs text-slate-300/90 mt-1.5">Ágil e letal nas sombras, especialista em ataques críticos, furtividade e emboscadas.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-bruma-950/80 border border-amber-400/25">
-            <div class="flex items-center gap-2 text-amber-300 font-medieval font-bold">
-              <i data-lucide="sun" class="w-4 h-4"></i> Clérigo
-            </div>
-            <p class="text-xs text-slate-300/90 mt-1.5">Portador da luz de Pedraclara, focado em curas, proteção do grupo e expurgo das trevas.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-bruma-950/80 border border-emerald-500/25">
-            <div class="flex items-center gap-2 text-emerald-400 font-medieval font-bold">
-              <i data-lucide="crosshair" class="w-4 h-4"></i> Arqueiro
-            </div>
-            <p class="text-xs text-slate-300/90 mt-1.5">Precisão à distância e mobilidade constante para abater inimigos antes que se aproximem.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-bruma-950/80 border border-sky-500/25">
-            <div class="flex items-center gap-2 text-sky-400 font-medieval font-bold">
-              <i data-lucide="flame" class="w-4 h-4"></i> Mago
-            </div>
-            <p class="text-xs text-slate-300/90 mt-1.5">Conjurador de artes arcanas e fogo místico, capaz de devastar hordas inteiras na bruma.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-bruma-950/80 border border-yellow-500/25">
-            <div class="flex items-center gap-2 text-yellow-300 font-medieval font-bold">
-              <i data-lucide="coins" class="w-4 h-4"></i> Mercador
-            </div>
-            <p class="text-xs text-slate-300/90 mt-1.5">Mestre do comércio e dos recursos de Valbruma, essencial para a economia da cidadela.</p>
-          </div>
+        <div class="stone-panel rounded-2xl p-5 sm:p-6">
+          <div class="eyebrow">O legado permanece</div><h3 class="font-cinzel text-xl text-parchment mt-1 mb-4">Em destaque</h3>
+          <div id="featuredHero"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ABA 1: LENDAS & RANKINGS ==================== -->
-    <section id="section-rankings" class="hidden space-y-8">
-      <!-- Controles de Ordenação -->
-      <div class="ornate-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="font-pixel text-[10px] text-amber-400 uppercase tracking-widest">Classificação Geral</span>
-          <h2 class="font-medieval font-bold text-xl text-amber-200">Lendas de Pedraclara</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="rankingCountLabel" class="text-xs text-slate-400 mr-2">0 heróis</span>
-          <button id="sort-power" onclick="setRankingSort('power')" class="sort-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-bruma-950 shadow cursor-pointer">
-            Poder
-          </button>
-          <button id="sort-level" onclick="setRankingSort('level')" class="sort-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-bruma-950 text-slate-300 border border-slate-700 hover:border-amber-500/40 cursor-pointer">
-            Nível
-          </button>
-          <button id="sort-arena" onclick="setRankingSort('arena')" class="sort-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-bruma-950 text-slate-300 border border-slate-700 hover:border-amber-500/40 cursor-pointer">
-            Honra 1v1
-          </button>
-        </div>
+    <section id="view-herois" class="view hidden space-y-6">
+      <div><div class="eyebrow">Nomes que desafiaram a névoa</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Heróis &amp; Lendas</h2><p class="text-stone-400 text-sm mt-2">Os feitos daqueles cuja coragem se tornou parte do reino.</p></div>
+      <div class="stone-panel rounded-xl p-4 grid sm:grid-cols-[1fr_220px] gap-3">
+        <label class="relative"><span class="sr-only">Buscar herói</span><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-stone-500"></i><input id="heroSearch" class="field pl-9" placeholder="Buscar por nome, clã ou feito..."></label>
+        <select id="heroFilter" class="field" aria-label="Filtrar por classe"><option value="">Todas as classes</option></select>
       </div>
-
-      <!-- Pódio Top 3 -->
-      <div id="podiumContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-end">
-        <!-- Renderizado dinamicamente -->
-      </div>
-
-      <!-- Tabela Geral -->
-      <div class="ornate-card rounded-2xl overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-800 bg-bruma-950/90 text-[11px] uppercase tracking-wider text-slate-400">
-                <th class="py-3.5 px-4 text-center w-16">Pos.</th>
-                <th class="py-3.5 px-4">Herói</th>
-                <th class="py-3.5 px-4">Classe</th>
-                <th class="py-3.5 px-4 hidden md:table-cell">Clã</th>
-                <th class="py-3.5 px-4 text-right">Nível</th>
-                <th class="py-3.5 px-4 text-right">Poder</th>
-                <th class="py-3.5 px-4 text-right hidden sm:table-cell">Honra 1v1</th>
-                <th class="py-3.5 px-4 text-center">Ficha</th>
-              </tr>
-            </thead>
-            <tbody id="rankingTableBody" class="divide-y divide-slate-800/70 text-sm">
-              <!-- Renderizado dinamicamente -->
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <div id="heroGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== ABA 2: CRÔNICAS & HISTÓRIAS ==================== -->
-    <section id="section-stories" class="hidden space-y-8">
-      <div class="ornate-card rounded-2xl p-5 sm:p-6">
-        <span class="font-pixel text-[10px] text-amber-400 uppercase tracking-widest">Biblioteca de Pergaminhos</span>
-        <h2 class="font-medieval font-bold text-2xl text-amber-200 mt-1">Crônicas & Histórias dos Jogadores</h2>
-        <p class="text-sm text-slate-300/90 mt-1 max-w-2xl">
-          Leia o registro completo, a linhagem, o equipamento assinatura e a história de cada personagem inscrito no Mural da Fama.
-        </p>
-      </div>
-
-      <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Renderizado dinamicamente -->
-      </div>
+    <section id="view-clans" class="view hidden space-y-6">
+      <div><div class="eyebrow">Estandartes sob o mesmo juramento</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Clãs &amp; Guildas</h2><p class="text-stone-400 text-sm mt-2">Companhias unidas por sangue, propósito ou promessa.</p></div>
+      <div id="clanGrid" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ==================== ABA 3: ITENS ÚNICOS (1/1) ==================== -->
-    <section id="section-relics" class="hidden space-y-8">
-      <div class="ornate-card rounded-2xl p-5 sm:p-6">
-        <span class="font-pixel text-[10px] text-purple-300 uppercase tracking-widest">Hall dos Descobridores</span>
-        <h2 class="font-medieval font-bold text-2xl text-amber-200 mt-1">Itens Únicos (1/1)</h2>
-        <p class="text-sm text-slate-300/90 mt-1 max-w-2xl">
-          Seção exclusiva para os portadores que encontraram um dos vários itens únicos existentes em Valbruma.
-        </p>
-      </div>
-
-      <div id="relicsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Renderizado dinamicamente -->
-      </div>
+    <section id="view-reliquias" class="view hidden space-y-6">
+      <div><div class="eyebrow">Vestígios de eras esquecidas</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Relíquias &amp; Artefatos</h2><p class="text-stone-400 text-sm mt-2">Objetos cujo poder cobra sempre um preço.</p></div>
+      <div id="relicGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== ABA 4: CLÃS ==================== -->
-    <section id="section-clans" class="hidden space-y-8">
-      <div class="ornate-card rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span class="font-pixel text-[10px] text-emerald-400 uppercase tracking-widest">Estandartes de Pedraclara</span>
-            <h2 class="font-medieval font-bold text-2xl text-amber-200 mt-1">Clãs & Guildas</h2>
-            <p class="text-sm text-slate-300/90 mt-1 max-w-2xl">
-              As ordens, guildas e irmandades que disputam o controle das muralhas, territórios e cercos da névoa em Valbruma.
-            </p>
+    <section id="view-altar" class="view hidden space-y-6">
+      <div class="text-center"><div class="eyebrow">Livro de visitantes · Crônicas</div><h2 class="font-cinzel text-3xl sm:text-4xl text-parchment mt-2">Chat do Altar da Fama</h2><p class="text-stone-400 text-sm mt-3 max-w-2xl mx-auto leading-6">Aproxime-se do altar. Deixe uma homenagem, um desafio ou um fragmento de sua própria lenda.</p></div>
+      <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-5 items-start">
+        <form id="messageForm" class="stone-panel rounded-2xl p-5 sm:p-6 space-y-4">
+          <div><div class="eyebrow">Nova inscrição</div><h3 class="font-cinzel text-xl text-parchment mt-1">Gravar no Altar</h3></div>
+          <div><label for="visitorName" class="block text-xs text-stone-300 mb-2">Nome do herói / viajante <span class="text-amber-400">*</span></label><input id="visitorName" class="field" maxlength="45" required placeholder="Como será lembrado?"></div>
+          <div><label for="visitorTitle" class="block text-xs text-stone-300 mb-2">Classe ou título <span class="text-stone-500">(opcional)</span></label><input id="visitorTitle" class="field" maxlength="55" placeholder="Ex.: Guardião das Cinzas"></div>
+          <div><label for="messageCategory" class="block text-xs text-stone-300 mb-2">Categoria</label><select id="messageCategory" class="field"><option>Homenagem</option><option>Desafio</option><option>Lenda</option><option>Recado</option></select></div>
+          <div><div class="flex justify-between mb-2"><label for="visitorMessage" class="text-xs text-stone-300">Sua mensagem <span class="text-amber-400">*</span></label><span id="charCount" class="text-xs text-stone-500">0/280</span></div><textarea id="visitorMessage" class="field resize-y min-h-32" maxlength="280" required placeholder="Que palavras merecem atravessar as eras?"></textarea></div>
+          <button class="btn-gold rounded-lg w-full py-3 text-sm flex items-center justify-center gap-2" type="submit"><i data-lucide="flame" class="w-4 h-4"></i> Gravar no Altar</button>
+          <p class="text-[11px] text-stone-500 text-center">Sua inscrição ficará salva neste navegador.</p>
+        </form>
+        <div class="space-y-4">
+          <div class="stone-panel rounded-xl p-4 grid sm:grid-cols-[1fr_190px] gap-3">
+            <label class="relative"><span class="sr-only">Buscar inscrições</span><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-stone-500"></i><input id="messageSearch" class="field pl-9" placeholder="Buscar nas crônicas..."></label>
+            <select id="messageFilter" class="field" aria-label="Filtrar inscrições"><option value="">Todas as categorias</option><option>Homenagem</option><option>Desafio</option><option>Lenda</option><option>Recado</option></select>
           </div>
-          <p class="text-xs text-slate-400 shrink-0">Atualizado após o último Cerco da Bruma</p>
-        </div>
-      </div>
-
-      <div id="clansGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Renderizado dinamicamente -->
-      </div>
-    </section>
-
-    <!-- ==================== ABA 5: FUNDADORES (250 LANTERNAS) ==================== -->
-    <section id="section-founders" class="hidden space-y-8">
-      <!-- Painel das 250 Lanternas dos Fundadores -->
-      <div class="ornate-card rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
-          <div>
-            <div class="inline-flex items-center gap-2 text-amber-400 font-pixel text-[10px] mb-1">
-              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-              ORDEM DA PRIMEIRA CHAMA
-            </div>
-            <h3 class="font-medieval font-bold text-xl text-amber-200">
-              As 250 Lanternas dos Fundadores de Pedraclara
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
-              Os 250 pioneiros que acenderam as primeiras lanternas contra a escuridão eterna. Clique em uma lanterna acesa para ler a crônica do fundador.
-            </p>
-          </div>
-          <div class="flex items-center gap-3 text-xs">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300">
-              <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
-              Portador Destacado
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-400">
-              <span class="w-2.5 h-2.5 rounded-sm bg-slate-600"></span>
-              Lanterna Selada (#001–#250)
-            </span>
-          </div>
-        </div>
-
-        <!-- Grade Interativa das Lanternas -->
-        <div id="foundersGrid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-12 lg:grid-cols-[repeat(15,minmax(0,1fr))] gap-2 mt-5">
-          <!-- Renderizado dinamicamente -->
+          <div id="messageFeed" class="space-y-3"></div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Rodapé -->
-  <footer class="relative z-10 border-t border-slate-800/80 bg-bruma-950/90 py-8 px-4 text-center text-xs text-slate-400">
-    <div class="max-w-4xl mx-auto space-y-2">
-      <p class="font-medieval text-amber-400/90 text-sm tracking-wider">MURAL DA FAMA DE VALBRUMA • CRÔNICAS DE PEDRACLARA</p>
-      <p>Inspirado no universo de fantasia sombria e folclore brasileiro de <span class="text-slate-200 font-medium">Valbruma MMORPG</span>. Que sua lanterna jamais se apague na névoa.</p>
-    </div>
+  <footer class="border-t border-amber-900/20 py-7 px-4 text-center">
+    <div class="font-cinzel text-xs tracking-[.25em] text-amber-700">✦ VALBRUMA ✦</div>
+    <p class="text-[11px] text-stone-600 mt-2">Que a névoa leve os nomes, mas jamais os feitos.</p>
   </footer>
 
-  <!-- ==================== MODAL 1: PERFIL DETALHADO (HERÓI OU RELÍQUIA) ==================== -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="ornate-card rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl border-amber-500/40">
-      <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-bruma-800 hover:bg-bruma-700 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-amber-300 transition cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <div id="detailModalContent">
-        <!-- Preenchido via JS -->
-      </div>
+  <!-- Camada de modais: login, formulários administrativos e confirmações. -->
+  <div id="modalRoot" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="stone-panel rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4 mb-5"><div><div class="eyebrow">Conselho de Valbruma</div><h2 id="modalTitle" class="font-cinzel text-xl text-parchment mt-1">Gerenciar mural</h2></div><button id="modalClose" class="btn-muted rounded-lg p-2" aria-label="Fechar janela"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <div id="modalBody"></div>
     </div>
   </div>
+  <div id="toastRegion" class="fixed bottom-4 right-4 z-[70] space-y-2" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- ==================== MODAL 2: GERENCIAR MURAL / ADICIONAR REGISTRO ==================== -->
-  <div id="manageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="ornate-card rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 relative shadow-2xl border-amber-500/40">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-        <div>
-          <span class="font-pixel text-[10px] text-amber-400">ARQUIVISTA DE PEDRACLARA</span>
-          <h3 class="font-medieval font-bold text-xl text-amber-200">Gerenciar Mural da Fama</h3>
-        </div>
-        <button onclick="closeManageModal()" class="w-9 h-9 rounded-lg bg-bruma-800 hover:bg-bruma-700 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-amber-300 transition cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+<script>
+'use strict';
+
+/*
+ * DADOS PADRÃO DO MURAL
+ * Para publicar novidades para TODOS os visitantes do GitHub Pages:
+ * 1. No painel admin, exporte um Backup JSON.
+ * 2. Abra o arquivo JSON e copie o objeto completo.
+ * 3. Substitua o conteúdo de DEFAULT_DATA abaixo pelo objeto copiado.
+ * 4. Faça commit/push deste index.html para o repositório GitHub Pages.
+ * As alterações feitas apenas no localStorage são locais ao navegador.
+ */
+const DEFAULT_DATA = {
+  heroes: [
+    {id:'h1',name:'Aldren Vhalor',class:'Cavaleiro Errante',level:'Nível 42 · Quebrou o Cerco de Cinzafria',clan:'Sentinelas do Véu',description:'Atravessou sozinho as muralhas tomadas pela névoa e abriu caminho para centenas de refugiados. Sua espada, dizem, nunca foi desembainhada por vaidade.'},
+    {id:'h2',name:'Maelis Thorne',class:'Feiticeira',level:'Nível 38 · Mestra das Chamas Azuis',clan:'Círculo da Brasa',description:'Guardou os nomes dos mortos em uma chama que não consome madeira. Seus feitiços são tão precisos quanto suas palavras são raras.'},
+    {id:'h3',name:'Kael Dorn',class:'Rastreador',level:'Nível 35 · Cartógrafo das Terras Mortas',clan:'Sentinelas do Véu',description:'Conhece trilhas que desapareceram dos mapas e retornou de lugares onde até os corvos se recusam a voar.'}
+  ],
+  clans: [
+    {id:'c1',name:'Sentinelas do Véu',emblem:'🛡️',motto:'Enquanto houver noite, haverá vigília.',leader:'Aldren Vhalor',members:18,description:'Uma ordem de protetores das fronteiras setentrionais. Juraram manter a névoa longe dos povoados, mesmo que isso lhes custe o próprio nome.'},
+    {id:'c2',name:'Círculo da Brasa',emblem:'🔥',motto:'Da ruína, acendemos o amanhã.',leader:'Maelis Thorne',members:11,description:'Arcanistas, estudiosos e guardiões de saberes proibidos. Acreditam que toda chama carrega uma memória e todo poder exige responsabilidade.'}
+  ],
+  relics: [
+    {id:'r1',name:'Lâmina do Último Juramento',rarity:'lendário',holder:'Aldren Vhalor',origin:'Forjada nas Fundições de Orvalume, durante a Guerra das Sete Torres.',lore:'A lâmina aquece quando seu portador quebra uma promessa. Dizem que pode cortar encantamentos, mas nunca um juramento sincero.'},
+    {id:'r2',name:'Ampulheta de Ébano',rarity:'épico',holder:'Maelis Thorne',origin:'Encontrada sob as criptas da antiga capital.',lore:'A areia negra suspende um único instante por vez. Cada uso, porém, rouba uma lembrança querida de quem a desperta.'}
+  ],
+  messages: [
+    {id:'m1',name:'Irmão Odran',title:'Cronista do Norte',category:'Homenagem',message:'Que os nomes dos que ficaram na Ponte Velha sejam lembrados enquanto Valbruma tiver muralhas.',date:'2026-12-24T18:42:00.000Z',likes:12},
+    {id:'m2',name:'Serenya',title:'Lâmina Livre',category:'Desafio',message:'Àquele que se diz invencível: encontre-me ao cair da terceira lua, no campo das estátuas.',date:'2026-12-23T21:10:00.000Z',likes:7},
+    {id:'m3',name:'Tomas de Orvalume',title:'Viajante',category:'Lenda',message:'Vi luzes sob o lago congelado. Não eram estrelas. Eram olhos, e estavam despertando.',date:'2026-12-22T09:15:00.000Z',likes:4}
+  ]
+};
+
+const ADMIN_PASSWORD = 'valbruma-2026'; // Altere esta senha antes de publicar.
+const STORAGE_KEY = 'valbruma_mural_v1';
+const CATEGORY_META = {
+  Homenagem:{icon:'heart',color:'text-rose-300',symbol:'♥'},
+  Desafio:{icon:'swords',color:'text-amber-300',symbol:'⚔'},
+  Lenda:{icon:'scroll-text',color:'text-violet-300',symbol:'✧'},
+  Recado:{icon:'feather',color:'text-emerald-300',symbol:'✦'}
+};
+let data = loadData();
+let activeTab = 'inicio';
+let adminUnlocked = false;
+
+function clone(value){ return JSON.parse(JSON.stringify(value)); }
+function loadData(){
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(!saved) return clone(DEFAULT_DATA);
+    const parsed = JSON.parse(saved);
+    if(!parsed || !Array.isArray(parsed.heroes) || !Array.isArray(parsed.clans) || !Array.isArray(parsed.relics) || !Array.isArray(parsed.messages)) throw new Error('Formato inválido');
+    return parsed;
+  } catch(error) {
+    console.warn('Não foi possível ler os dados locais. Usando padrão.', error);
+    return clone(DEFAULT_DATA);
+  }
+}
+function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function esc(value=''){
+  return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function uid(prefix){ return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7); }
+function formatDate(value){
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return 'Data desconhecida';
+  return new Intl.DateTimeFormat('pt-BR',{dateStyle:'medium',timeStyle:'short'}).format(date);
+}
+function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+function toast(message, type='success'){
+  const node = document.createElement('div');
+  node.className = 'toast stone-panel rounded-xl px-4 py-3 text-sm flex items-center gap-2 max-w-xs';
+  node.innerHTML = `<i data-lucide="${type==='error'?'alert-circle':'check-circle-2'}" class="w-4 h-4 ${type==='error'?'text-rose-300':'text-emerald-300'}"></i><span>${esc(message)}</span>`;
+  document.getElementById('toastRegion').appendChild(node); refreshIcons();
+  setTimeout(()=>node.remove(),3200);
+}
+function setTab(tab){
+  activeTab = tab;
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+  const target = document.getElementById('view-'+tab);
+  if(target) target.classList.remove('hidden');
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    const owner = b.closest('button');
+    if(owner) owner.classList.toggle('active', owner.dataset.tab===tab);
+  });
+  renderAll();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function statCard(icon,label,value){
+  return `<div class="stone-panel rounded-xl p-4 sm:p-5"><div class="flex items-center justify-between"><span class="text-[10px] sm:text-xs uppercase tracking-wider text-stone-500">${label}</span><i data-lucide="${icon}" class="w-5 h-5 text-amber-600"></i></div><div class="font-cinzel text-3xl text-parchment mt-3">${value}</div></div>`;
+}
+function renderHome(){
+  document.getElementById('stats').innerHTML =
+    statCard('swords','Heróis',data.heroes.length)+statCard('flag','Clãs',data.clans.length)+statCard('gem','Relíquias',data.relics.length)+statCard('book-open','Inscrições',data.messages.length);
+  const recent = [...data.messages].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);
+  document.getElementById('recentMessages').innerHTML = recent.length ? recent.map(m=>{
+    const meta=CATEGORY_META[m.category]||CATEGORY_META.Recado;
+    return `<article class="border border-stone-700/60 rounded-xl p-3 bg-black/10"><div class="flex items-center gap-2"><i data-lucide="${meta.icon}" class="w-4 h-4 ${meta.color}"></i><strong class="text-sm text-parchment">${esc(m.name)}</strong><span class="text-[10px] text-stone-500">${esc(m.category)}</span><span class="ml-auto text-[10px] text-stone-600">${formatDate(m.date)}</span></div><p class="text-xs text-stone-400 mt-2 leading-5">${esc(m.message)}</p></article>`;
+  }).join('') : '<p class="text-sm text-stone-500">O altar ainda aguarda sua primeira inscrição.</p>';
+  const hero=data.heroes[0];
+  document.getElementById('featuredHero').innerHTML = hero ? `<div class="w-12 h-12 rounded-xl bg-amber-900/20 border border-amber-700/30 flex items-center justify-center text-amber-300 mb-4"><i data-lucide="shield" class="w-6 h-6"></i></div><h4 class="font-cinzel text-lg text-parchment">${esc(hero.name)}</h4><p class="text-xs text-amber-500 mt-1">${esc(hero.class)} · ${esc(hero.clan)}</p><p class="text-sm text-stone-400 leading-6 mt-3">${esc(hero.description)}</p>` : '<p class="text-sm text-stone-500">Nenhum herói registrado.</p>';
+}
+function renderHeroes(){
+  const search=(document.getElementById('heroSearch')?.value||'').toLowerCase();
+  const filter=document.getElementById('heroFilter');
+  const current=filter?.value||'';
+  if(filter){
+    const classes=[...new Set(data.heroes.map(h=>h.class).filter(Boolean))].sort();
+    filter.innerHTML='<option value="">Todas as classes</option>'+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    filter.value=classes.includes(current)?current:'';
+  }
+  const heroes=data.heroes.filter(h=>(!filter?.value||h.class===filter.value)&&[h.name,h.class,h.clan,h.level,h.description].join(' ').toLowerCase().includes(search));
+  document.getElementById('heroGrid').innerHTML=heroes.length?heroes.map(h=>`
+    <article class="stone-panel card-hover rounded-2xl p-5">
+      <div class="flex items-start justify-between gap-3"><div class="w-11 h-11 rounded-xl border border-amber-800/40 bg-amber-950/30 flex items-center justify-center text-amber-300"><i data-lucide="user-round" class="w-5 h-5"></i></div><span class="text-[10px] rounded-full px-3 py-1 bg-amber-900/25 text-amber-300 border border-amber-800/30">${esc(h.class)}</span></div>
+      <h3 class="font-cinzel text-xl text-parchment mt-4">${esc(h.name)}</h3><p class="text-xs text-amber-600 mt-1">${esc(h.level)}</p>
+      <p class="text-xs text-stone-500 mt-2"><i data-lucide="flag" class="w-3 h-3 inline"></i> ${esc(h.clan||'Sem clã')}</p>
+      <p class="text-sm text-stone-400 leading-6 mt-4">${esc(h.description)}</p>
+    </article>`).join(''):'<div class="stone-panel rounded-xl p-8 text-center text-sm text-stone-500 md:col-span-2 xl:col-span-3">Nenhum herói corresponde à busca.</div>';
+}
+function renderClans(){
+  document.getElementById('clanGrid').innerHTML=data.clans.length?data.clans.map(c=>`
+    <article class="stone-panel card-hover rounded-2xl p-5 sm:p-6">
+      <div class="flex gap-4"><div class="w-14 h-14 rounded-xl bg-emerald-950/40 border border-emerald-800/30 flex items-center justify-center text-3xl">${esc(c.emblem||'⚑')}</div><div class="min-w-0"><h3 class="font-cinzel text-xl text-parchment">${esc(c.name)}</h3><p class="text-xs italic text-emerald-300/80 mt-1">“${esc(c.motto)}”</p></div></div>
+      <div class="gold-line my-5"></div><p class="text-sm text-stone-400 leading-6">${esc(c.description)}</p>
+      <div class="grid grid-cols-2 gap-3 mt-5 text-xs"><div><span class="text-stone-600 block mb-1">Líder</span><span class="text-parchment">${esc(c.leader)}</span></div><div><span class="text-stone-600 block mb-1">Membros</span><span class="text-parchment">${Number(c.members)||0} juramentados</span></div></div>
+    </article>`).join(''):'<p class="text-sm text-stone-500">Nenhum clã foi registrado.</p>';
+}
+function renderRelics(){
+  document.getElementById('relicGrid').innerHTML=data.relics.length?data.relics.map(r=>{
+    const rarity=String(r.rarity||'comum').toLowerCase();
+    return `<article class="stone-panel card-hover rounded-2xl p-5"><div class="flex items-start justify-between gap-3"><div class="w-11 h-11 rounded-xl bg-violet-950/30 border border-violet-800/30 flex items-center justify-center text-violet-300"><i data-lucide="gem" class="w-5 h-5"></i></div><span class="rarity-${esc(rarity)} text-[10px] uppercase tracking-wider rounded-full px-3 py-1">${esc(r.rarity)}</span></div><h3 class="font-cinzel text-lg text-parchment mt-4">${esc(r.name)}</h3><p class="text-xs text-amber-600 mt-1">Portador: ${esc(r.holder||'Desconhecido')}</p><p class="text-xs text-stone-500 mt-3"><span class="text-stone-400">Origem:</span> ${esc(r.origin)}</p><div class="gold-line my-4"></div><p class="text-sm text-stone-400 leading-6">${esc(r.lore)}</p></article>`;
+  }).join(''):'<p class="text-sm text-stone-500">Nenhuma relíquia foi catalogada.</p>';
+}
+function renderMessages(){
+  const search=(document.getElementById('messageSearch')?.value||'').toLowerCase();
+  const category=document.getElementById('messageFilter')?.value||'';
+  const messages=[...data.messages].sort((a,b)=>new Date(b.date)-new Date(a.date)).filter(m=>(!category||m.category===category)&&[m.name,m.title,m.message,m.category].join(' ').toLowerCase().includes(search));
+  document.getElementById('messageFeed').innerHTML=messages.length?messages.map(m=>{
+    const meta=CATEGORY_META[m.category]||CATEGORY_META.Recado;
+    return `<article class="stone-panel rounded-2xl p-4 sm:p-5"><div class="flex items-start gap-3"><div class="w-9 h-9 shrink-0 rounded-lg bg-black/20 border border-stone-700 flex items-center justify-center"><i data-lucide="${meta.icon}" class="w-4 h-4 ${meta.color}"></i></div><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-x-2 gap-y-1"><strong class="text-sm text-parchment">${esc(m.name)}</strong>${m.title?`<span class="text-[11px] text-stone-500">· ${esc(m.title)}</span>`:''}<span class="text-[10px] rounded-full px-2 py-0.5 bg-white/5 text-stone-400">${esc(m.category)}</span></div><p class="text-[10px] text-stone-600 mt-1">${formatDate(m.date)}</p></div></div><p class="text-sm leading-7 text-stone-300 mt-4 whitespace-pre-wrap break-words">${esc(m.message)}</p><div class="flex justify-end mt-3"><button class="btn-muted rounded-lg px-3 py-2 text-xs flex items-center gap-2" data-like="${esc(m.id)}" aria-label="Reverenciar inscrição de ${esc(m.name)}"><i data-lucide="heart" class="w-3.5 h-3.5 text-rose-300"></i> Reverenciar <span class="text-amber-300">${Number(m.likes)||0}</span></button></div></article>`;
+  }).join(''):'<div class="stone-panel rounded-xl p-8 text-center text-sm text-stone-500">Nenhuma inscrição encontrada. Seja o primeiro a gravar sua história.</div>';
+}
+function renderAll(){
+  renderHome();renderHeroes();renderClans();renderRelics();renderMessages();refreshIcons();
+}
+function openModal(title,content){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=content;
+  const root=document.getElementById('modalRoot');root.classList.remove('hidden');root.classList.add('flex');refreshIcons();
+  const first=root.querySelector('input,select,textarea,button');if(first)first.focus();
+}
+function closeModal(){
+  const root=document.getElementById('modalRoot');root.classList.add('hidden');root.classList.remove('flex');
+}
+function showLogin(){
+  openModal('Acesso ao Conselho',`<form id="loginForm" class="space-y-4"><p class="text-sm text-stone-400">Somente os guardiões do mural podem alterar os registros de Valbruma.</p><div><label class="text-xs text-stone-300 block mb-2" for="adminPass">Senha administrativa</label><input id="adminPass" class="field" type="password" autocomplete="current-password" required placeholder="Digite a senha local"></div><p id="loginError" class="hidden text-xs text-rose-300">Senha incorreta. O Conselho permanece fechado.</p><button class="btn-gold w-full rounded-lg py-3 text-sm" type="submit">Desbloquear painel</button></form>`);
+  document.getElementById('loginForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(document.getElementById('adminPass').value===ADMIN_PASSWORD){adminUnlocked=true;showAdminPanel();}
+    else document.getElementById('loginError').classList.remove('hidden');
+  });
+}
+function showAdminPanel(){
+  if(!adminUnlocked)return showLogin();
+  openModal('Gerenciar Mural',`
+    <div class="space-y-5">
+      <p class="text-sm text-stone-400">Edite o conteúdo publicado neste navegador. Para distribuir as alterações, exporte o JSON e atualize <code class="text-amber-300">DEFAULT_DATA</code> no arquivo.</p>
+      <div class="grid grid-cols-2 gap-2">
+        ${adminButton('users','Heróis', 'heroes')}${adminButton('flag','Clãs & Guildas','clans')}
+        ${adminButton('gem','Relíquias','relics')}${adminButton('book-open','Mensagens do Altar','messages')}
       </div>
-
-      <!-- Sub-abas do Gerenciador -->
-      <div class="flex flex-wrap sm:flex-nowrap gap-2 mt-4">
-        <button onclick="switchManageForm('hero')" id="mTab-hero" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500 text-amber-300">
-          + Novo Herói
-        </button>
-        <button onclick="switchManageForm('relic')" id="mTab-relic" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer bg-bruma-900 border-slate-700 text-slate-400">
-          + Nova Relíquia
-        </button>
-        <button onclick="switchManageForm('clan')" id="mTab-clan" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer bg-bruma-900 border-slate-700 text-slate-400">
-          + Novo Clã
-        </button>
+      <div class="gold-line"></div>
+      <div class="grid sm:grid-cols-2 gap-2">
+        <button id="exportBtn" class="btn-muted rounded-lg py-3 text-xs flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Exportar backup (.json)</button>
+        <button id="importBtn" class="btn-muted rounded-lg py-3 text-xs flex items-center justify-center gap-2"><i data-lucide="upload" class="w-4 h-4"></i> Importar backup (.json)</button>
+        <input id="importFile" type="file" accept="application/json,.json" class="hidden">
+        <button id="resetBtn" class="sm:col-span-2 rounded-lg py-3 text-xs border border-rose-900/60 text-rose-300 hover:bg-rose-950/30 flex items-center justify-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Limpar dados / Restaurar padrão</button>
       </div>
-
-      <!-- Formulário: Adicionar Herói -->
-      <form id="formAddHero" onsubmit="handleAddHero(event)" class="space-y-4 mt-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Nome do Herói *</label>
-            <input type="text" name="name" required placeholder="Ex: Malakor" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Título Honroso</label>
-            <input type="text" name="title" placeholder="Ex: O Último Vigia" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Classe *</label>
-            <select name="heroClass" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none">
-              <option value="Guerreiro">Guerreiro</option>
-              <option value="Ladino">Ladino</option>
-              <option value="Clérigo">Clérigo</option>
-              <option value="Arqueiro">Arqueiro</option>
-              <option value="Mago">Mago</option>
-              <option value="Mercador">Mercador</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Linhagem / Raça</label>
-            <input type="text" name="race" value="Humano de Pedraclara" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Clã</label>
-            <input type="text" name="clan" placeholder="Ex: Vigias da Bruma" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Nível *</label>
-            <input type="number" name="level" required min="1" max="999" value="65" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Poder *</label>
-            <input type="number" name="power" required min="1" value="14200" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Honra 1v1 *</label>
-            <input type="number" name="arena" required min="0" value="2150" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Lanterna (1-250)</label>
-            <input type="number" name="founderId" min="1" max="250" placeholder="Opcional" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Equipamento Assinatura</label>
-          <input type="text" name="signatureGear" placeholder="Ex: Lâmina Rúnica de Ferro-Negro +9" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Crônica & Feitos na Bruma</label>
-          <textarea name="lore" rows="2" placeholder="Descreva as batalhas e conquistas deste herói..." class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-bruma-950 font-bold text-sm transition cursor-pointer">
-          Inscrever Herói no Mural
-        </button>
-      </form>
-
-      <!-- Formulário: Adicionar Item Único -->
-      <form id="formAddRelic" onsubmit="handleAddRelic(event)" class="hidden space-y-4 mt-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Nome do Item Único *</label>
-            <input type="text" name="name" required placeholder="Ex: Coroa de Cinzas de Ignavar" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Tipo de Item *</label>
-            <input type="text" name="type" required placeholder="Ex: Elmo Pesado / Cajado / Amuleto" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Jogador que Encontrou (Detentor Atual) *</label>
-            <input type="text" name="holder" required placeholder="Nome do jogador" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Classe Recomendada</label>
-            <select name="heroClass" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none">
-              <option value="Guerreiro">Guerreiro</option>
-              <option value="Ladino">Ladino</option>
-              <option value="Clérigo">Clérigo</option>
-              <option value="Arqueiro">Arqueiro</option>
-              <option value="Mago">Mago</option>
-              <option value="Mercador">Mercador</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Efeito Passivo Místico *</label>
-            <input type="text" name="effect" required placeholder="Ex: +25% Dano contra Colossos" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Data da Descoberta</label>
-            <input type="text" name="discoveredAt" value="Lua Nova de Pedraclara" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Lenda da Relíquia *</label>
-          <textarea name="lore" required rows="2" placeholder="A origem sombria deste item único..." class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-bruma-950 font-bold text-sm transition cursor-pointer">
-          Consagrar Relíquia Única
-        </button>
-      </form>
-
-      <!-- Formulário: Adicionar Clã -->
-      <form id="formAddClan" onsubmit="handleAddClan(event)" class="hidden space-y-4 mt-5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-slate-300 mb-1">Nome do Clã *</label>
-            <input type="text" name="name" required placeholder="Ex: Vigias da Bruma" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Tag *</label>
-            <input type="text" name="tag" required maxlength="6" placeholder="Ex: VDB" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none uppercase" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Líder do Clã *</label>
-            <input type="text" name="leader" required placeholder="Ex: Kaelen" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Território *</label>
-            <input type="text" name="territory" required placeholder="Ex: Muralha Norte de Pedraclara" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Posição (#)</label>
-            <input type="number" name="rank" min="1" value="1" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Membros (de 50)</label>
-            <input type="number" name="members" min="1" max="50" value="10" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Cercos Vencidos</label>
-            <input type="number" name="warsWon" min="0" value="0" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Lema do Clã *</label>
-          <textarea name="motto" required rows="2" placeholder="Ex: A luz da lanterna nunca recua diante da névoa." class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-500 outline-none"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-bruma-950 font-bold text-sm transition cursor-pointer">
-          Erguer Estandarte do Clã
-        </button>
-      </form>
-
-      <!-- Ferramentas de Exportação & Restauração -->
-      <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="exportBackupFile()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            Exportar Backup (.json)
-          </button>
-          <button onclick="triggerImportBackup()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-sky-950/70 hover:bg-sky-900/70 border border-sky-500/40 text-sky-300 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            Importar Backup
-          </button>
-          <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden" onchange="handleImportBackup(event)" />
-          <button onclick="copyJsonData()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-bruma-800 hover:bg-bruma-700 border border-amber-500/30 text-amber-300 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            Copiar JSON
-          </button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="openChangePasswordModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-bruma-800 hover:bg-bruma-700 border border-slate-600 text-slate-200 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
-            Alterar Senha
-          </button>
-          <button id="resetDataBtn" onclick="resetDefaultData()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 border border-rose-500/30 text-rose-300 text-xs font-medium transition cursor-pointer">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span id="resetDataBtnText">Restaurar Crônicas Originais</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 3: LOGIN DO ARQUIVISTA (ADMIN) ==================== -->
-  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-    <div class="ornate-card rounded-2xl max-w-md w-full p-6 relative shadow-2xl border-amber-500/40">
-      <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-bruma-800 hover:bg-bruma-700 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-amber-300 transition cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <div class="text-center mb-5">
-        <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 mx-auto mb-3">
-          <i data-lucide="shield-check" class="w-6 h-6"></i>
-        </div>
-        <span class="font-pixel text-[10px] text-amber-400">ACESSO RESTRITO</span>
-        <h3 class="font-medieval font-bold text-xl text-amber-200 mt-1">Conta do Arquivista</h3>
-        <p class="text-xs text-slate-400 mt-1">Apenas o administrador pode alterar os registros do Mural da Fama.</p>
-      </div>
-
-      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Usuário Administrador</label>
-          <input type="text" name="username" required placeholder="admin" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Senha</label>
-          <input type="password" name="password" required placeholder="••••••••" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
-        </div>
-        <p id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-500/30 rounded-lg px-3 py-2"></p>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-bruma-950 font-bold text-sm transition cursor-pointer">
-          Desbloquear Edição
-        </button>
-      </form>
-      <p class="text-[11px] text-slate-500 text-center mt-4">
-        Acesso inicial padrão: <strong class="text-slate-300">admin</strong> / <strong class="text-slate-300">valbruma123</strong> (altere após entrar).
-      </p>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 4: ALTERAR SENHA DO ADMIN ==================== -->
-  <div id="changePasswordModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-    <div class="ornate-card rounded-2xl max-w-md w-full p-6 relative shadow-2xl border-amber-500/40">
-      <button onclick="closeChangePasswordModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-bruma-800 hover:bg-bruma-700 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-amber-300 transition cursor-pointer">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-      <h3 class="font-medieval font-bold text-xl text-amber-200 mb-1">Alterar Senha</h3>
-      <p class="text-xs text-slate-400 mb-4">Defina uma nova senha para proteger o Mural da Fama.</p>
-      <form onsubmit="handleChangePassword(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Nova Senha</label>
-          <input type="password" name="newPassword" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Confirmar Nova Senha</label>
-          <input type="password" name="confirmPassword" required minlength="6" placeholder="Repita a nova senha" class="w-full bg-bruma-950 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-bruma-950 font-bold text-sm transition cursor-pointer">
-          Salvar Nova Senha
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    // =========================================================================
-    // BANCO DE DADOS INICIAL INSPIRADO NO UNIVERSO DE VALBRUMA (valbruma.com)
-    // =========================================================================
-    const STORAGE_KEY = 'valbruma_hall_of_fame_v1';
-    const AUTH_KEY = 'valbruma_admin_auth_v1';
-    const SESSION_KEY = 'valbruma_admin_session_v1';
-
-    const DEFAULT_ADMIN = { username: 'admin', password: 'valbruma123' };
-
-    function getAdminCredentials() {
-      try {
-        const saved = localStorage.getItem(AUTH_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return { ...DEFAULT_ADMIN };
-    }
-
-    function isAdminLoggedIn() {
-      return localStorage.getItem(SESSION_KEY) === 'true';
-    }
-
-    function updateAuthUI() {
-      const logged = isAdminLoggedIn();
-      const manageBtn = document.getElementById('manageMuralBtn');
-      const authBtn = document.getElementById('authStatusBtn');
-
-      if (logged) {
-        manageBtn.classList.remove('hidden');
-        manageBtn.classList.add('inline-flex');
-        authBtn.innerHTML = `<i data-lucide="log-out" class="w-4 h-4 text-emerald-400"></i><span id="authStatusText">Sair</span>`;
-      } else {
-        manageBtn.classList.add('hidden');
-        manageBtn.classList.remove('inline-flex');
-        authBtn.innerHTML = `<i data-lucide="lock" class="w-4 h-4 text-amber-400"></i><span id="authStatusText">Entrar</span>`;
-      }
-      lucide.createIcons();
-    }
-
-    function handleAuthButtonClick() {
-      if (isAdminLoggedIn()) {
-        localStorage.removeItem(SESSION_KEY);
-        updateAuthUI();
-        closeManageModal();
-        showToast('Sessão encerrada. O Mural agora está em modo leitura.');
-      } else {
-        openLoginModal();
-      }
-    }
-
-    function openLoginModal() {
-      document.getElementById('loginErrorMsg').classList.add('hidden');
-      document.getElementById('loginModal').classList.remove('hidden');
-      document.getElementById('loginModal').classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeLoginModal() {
-      document.getElementById('loginModal').classList.add('hidden');
-      document.getElementById('loginModal').classList.remove('flex');
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const user = fd.get('username').trim();
-      const pass = fd.get('password');
-      const creds = getAdminCredentials();
-      const errEl = document.getElementById('loginErrorMsg');
-
-      if (user === creds.username && pass === creds.password) {
-        localStorage.setItem(SESSION_KEY, 'true');
-        errEl.classList.add('hidden');
-        e.target.reset();
-        closeLoginModal();
-        updateAuthUI();
-        showToast('Bem-vindo, Arquivista! Edição do Mural desbloqueada.');
-      } else {
-        errEl.textContent = 'Usuário ou senha incorretos.';
-        errEl.classList.remove('hidden');
-      }
-    }
-
-    function openChangePasswordModal() {
-      if (!isAdminLoggedIn()) return openLoginModal();
-      document.getElementById('changePasswordModal').classList.remove('hidden');
-      document.getElementById('changePasswordModal').classList.add('flex');
-    }
-
-    function closeChangePasswordModal() {
-      document.getElementById('changePasswordModal').classList.add('hidden');
-      document.getElementById('changePasswordModal').classList.remove('flex');
-    }
-
-    function handleChangePassword(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const np = fd.get('newPassword');
-      const cp = fd.get('confirmPassword');
-      if (np !== cp) {
-        showToast('As senhas não coincidem.');
-        return;
-      }
-      const creds = getAdminCredentials();
-      localStorage.setItem(AUTH_KEY, JSON.stringify({ ...creds, password: np }));
-      e.target.reset();
-      closeChangePasswordModal();
-      showToast('Senha do Arquivista atualizada com sucesso!');
-    }
-
-    // =========================================================================
-    // DADOS PADRÃO, CLASSES E ESTADO GLOBAL
-    // =========================================================================
-    const DEFAULT_DATA = {
-      heroes: [],
-      relics: [],
-      bosses: [],
-      clans: []
-    };
-
-    const CLASS_META = {
-      'Todas': { icon: 'layers', color: 'text-amber-300', bg: 'bg-amber-500/15', border: 'border-amber-500/40' },
-      'Guerreiro': { icon: 'sword', color: 'text-red-400', bg: 'bg-red-500/15', border: 'border-red-500/40' },
-      'Ladino': { icon: 'eye-off', color: 'text-purple-400', bg: 'bg-purple-500/15', border: 'border-purple-500/40' },
-      'Clérigo': { icon: 'sun', color: 'text-amber-300', bg: 'bg-amber-400/15', border: 'border-amber-400/40' },
-      'Arqueiro': { icon: 'crosshair', color: 'text-emerald-400', bg: 'bg-emerald-500/15', border: 'border-emerald-500/40' },
-      'Mago': { icon: 'flame', color: 'text-sky-400', bg: 'bg-sky-500/15', border: 'border-sky-500/40' },
-      'Mercador': { icon: 'coins', color: 'text-yellow-300', bg: 'bg-yellow-500/15', border: 'border-yellow-500/40' }
-    };
-
-    let currentTab = 'home';
-    let selectedClass = 'Todas';
-    let rankingSort = 'power';
-    let searchQuery = '';
-    let appData = loadData();
-
-    function loadData() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          return JSON.parse(saved);
-        }
-      } catch (e) {
-        console.warn('Erro ao ler localStorage, usando dados padrão.', e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        console.warn('Não foi possível salvar no localStorage.', e);
-      }
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO DE FILTROS E ABAS
-    // =========================================================================
-    function renderClassFilters() {
-      const container = document.getElementById('classFilterContainer');
-      container.innerHTML = Object.keys(CLASS_META).map(cls => {
-        const meta = CLASS_META[cls];
-        const isActive = selectedClass === cls;
-        return `
-          <button onclick="selectClassFilter('${cls}')"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition cursor-pointer ${
-              isActive
-                ? `${meta.bg} ${meta.border} ${meta.color} shadow-sm`
-                : 'bg-bruma-950/70 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-            }">
-            <i data-lucide="${meta.icon}" class="w-3.5 h-3.5"></i>
-            <span>${cls}</span>
-          </button>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function selectClassFilter(cls) {
-      selectedClass = cls;
-      renderClassFilters();
-      renderAll();
-    }
-
-    // Controle do menu dropdown da lanterna
-    function toggleLanternMenu() {
-      const menu = document.getElementById('lanternDropdownMenu');
-      const btn = document.getElementById('lanternMenuBtn');
-      const isHidden = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(isHidden));
-    }
-
-    function closeLanternMenu() {
-      const menu = document.getElementById('lanternDropdownMenu');
-      const btn = document.getElementById('lanternMenuBtn');
-      if (menu) menu.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-    }
-
-    // Fechar menu da lanterna ao clicar fora dele
-    document.addEventListener('click', (e) => {
-      const menu = document.getElementById('lanternDropdownMenu');
-      const btn = document.getElementById('lanternMenuBtn');
-      if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
-        closeLanternMenu();
-      }
-    });
-
-    function switchTab(tab) {
-      currentTab = tab;
-      const muralControls = document.getElementById('muralHeaderControls');
-      if (muralControls) {
-        if (tab === 'home') {
-          muralControls.classList.add('hidden');
-        } else {
-          muralControls.classList.remove('hidden');
-        }
-      }
-      ['home', 'rankings', 'stories', 'relics', 'clans', 'founders'].forEach(t => {
-        const btn = document.getElementById(`tab-${t}`);
-        const sec = document.getElementById(`section-${t}`);
-        if (t === tab) {
-          btn.classList.add('bg-amber-500/20', 'border-amber-500/70', 'text-amber-300', 'shadow-lg', 'shadow-amber-950/40');
-          btn.classList.remove('bg-bruma-900/70', 'border-slate-800', 'text-slate-400');
-          sec.classList.remove('hidden');
-        } else {
-          btn.classList.remove('bg-amber-500/20', 'border-amber-500/70', 'text-amber-300', 'shadow-lg', 'shadow-amber-950/40');
-          btn.classList.add('bg-bruma-900/70', 'border-slate-800', 'text-slate-400');
-          sec.classList.add('hidden');
-        }
-      });
-    }
-
-    function setRankingSort(sortKey) {
-      rankingSort = sortKey;
-      ['power', 'level', 'arena'].forEach(key => {
-        const el = document.getElementById(`sort-${key}`);
-        if (key === sortKey) {
-          el.className = 'sort-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-bruma-950 shadow cursor-pointer';
-        } else {
-          el.className = 'sort-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-bruma-950 text-slate-300 border border-slate-700 hover:border-amber-500/40 cursor-pointer';
-        }
-      });
-      renderRankings();
-    }
-
-    // =========================================================================
-    // FILTRAGEM E RENDERIZAÇÃO DOS RANKINGS
-    // =========================================================================
-    function getFilteredHeroes() {
-      const q = searchQuery.trim().toLowerCase();
-      return appData.heroes
-        .filter(h => {
-          const matchClass = selectedClass === 'Todas' || h.heroClass === selectedClass;
-          const founderStr = h.founderId ? `#${String(h.founderId).padStart(3, '0')}` : '';
-          const matchQuery = !q ||
-            h.name.toLowerCase().includes(q) ||
-            (h.clan && h.clan.toLowerCase().includes(q)) ||
-            (h.title && h.title.toLowerCase().includes(q)) ||
-            founderStr.includes(q);
-          return matchClass && matchQuery;
-        })
-        .sort((a, b) => b[rankingSort] - a[rankingSort]);
-    }
-
-    function getAvatarSVG(heroClass, rank = 99) {
-      const colors = {
-        Guerreiro: '#f87171',
-        Ladino: '#c084fc',
-        Clérigo: '#fbbf24',
-        Arqueiro: '#34d399',
-        Mago: '#38bdf8',
-        Mercador: '#fde047'
-      };
-      const accent = colors[heroClass] || '#fbbf24';
-      const crown = rank === 1
-        ? `<rect x="5" y="1" width="6" height="2" fill="#fbbf24"/><rect x="5" y="0" width="1" height="1" fill="#fef08a"/><rect x="7" y="0" width="2" height="1" fill="#fef08a"/><rect x="10" y="0" width="1" height="1" fill="#fef08a"/>`
-        : '';
-      return `
-        <svg class="w-10 h-10 pixel-art rounded-lg bg-bruma-950 border border-slate-700/80 p-1 shrink-0" viewBox="0 0 16 16" fill="none">
-          ${crown}
-          <rect x="5" y="3" width="6" height="6" fill="#e2e8f0"/>
-          <rect x="6" y="5" width="1" height="1" fill="#0f172a"/>
-          <rect x="9" y="5" width="1" height="1" fill="#0f172a"/>
-          <rect x="4" y="9" width="8" height="5" fill="${accent}"/>
-          <rect x="6" y="10" width="4" height="3" fill="#1e293b" fill-opacity="0.45"/>
-        </svg>
-      `;
-    }
-
-    function renderRankings() {
-      const heroes = getFilteredHeroes();
-      document.getElementById('rankingCountLabel').textContent = `${heroes.length} ${heroes.length === 1 ? 'herói' : 'heróis'}`;
-
-      // Pódio Top 3
-      const podiumContainer = document.getElementById('podiumContainer');
-      const top3 = heroes.slice(0, 3);
-
-      if (top3.length === 0) {
-        podiumContainer.innerHTML = `
-          <div class="col-span-full ornate-card rounded-2xl p-8 text-center">
-            <p class="font-medieval text-lg text-amber-300">Nenhuma lenda encontrada na névoa</p>
-            <p class="text-sm text-slate-400 mt-1">Tente limpar os filtros ou buscar por outro nome ou clã.</p>
-          </div>
-        `;
-      } else {
-        // Reordenar visualmente no desktop: 2º, 1º (destaque central), 3º
-        const podiumOrder = top3.length === 3 ? [top3[1], top3[0], top3[2]] : top3;
-        podiumContainer.innerHTML = podiumOrder.map(hero => {
-          const actualRank = heroes.indexOf(hero) + 1;
-          const rankStyles = {
-            1: {
-              border: 'border-amber-400/70 shadow-[0_0_35px_rgba(245,158,11,0.2)] md:-translate-y-3',
-              badge: 'bg-gradient-to-r from-amber-500 to-yellow-300 text-bruma-950',
-              label: '1º LUGAR • GRÃO-MESTRE'
-            },
-            2: {
-              border: 'border-slate-300/50',
-              badge: 'bg-gradient-to-r from-slate-300 to-slate-100 text-bruma-950',
-              label: '2º LUGAR • CAMPEÃO'
-            },
-            3: {
-              border: 'border-orange-500/50',
-              badge: 'bg-gradient-to-r from-orange-600 to-amber-500 text-white',
-              label: '3º LUGAR • SENTINELA'
-            }
-          }[actualRank];
-
-          const cMeta = CLASS_META[hero.heroClass] || CLASS_META['Todas'];
-          const metricLabel = rankingSort === 'power' ? 'Poder' : rankingSort === 'level' ? 'Nível' : 'Honra 1v1';
-          const metricValue = hero[rankingSort].toLocaleString('pt-BR');
-
-          return `
-            <div onclick="openHeroModal('${hero.id}')"
-                 class="ornate-card rounded-2xl p-5 cursor-pointer hover:border-amber-400/80 transition group ${rankStyles.border}">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-pixel text-[10px] px-2.5 py-1 rounded-md font-bold ${rankStyles.badge}">
-                  ${rankStyles.label}
-                </span>
-                ${hero.founderId ? `
-                  <span class="font-pixel text-[10px] px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300" title="Fundador de Pedraclara">
-                    Lanterna #${String(hero.founderId).padStart(3, '0')}
-                  </span>
-                ` : ''}
-              </div>
-
-              <div class="flex items-center gap-3.5">
-                ${getAvatarSVG(hero.heroClass, actualRank)}
-                <div class="min-w-0">
-                  <h3 class="font-medieval font-bold text-lg text-white group-hover:text-amber-300 transition truncate">
-                    ${hero.name}
-                  </h3>
-                  <p class="text-xs text-amber-300/80 truncate">${hero.title || 'Aventureiro de Valbruma'}</p>
-                  <div class="flex items-center gap-2 mt-1.5">
-                    <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded ${cMeta.bg} ${cMeta.color} border ${cMeta.border}">
-                      <i data-lucide="${cMeta.icon}" class="w-3 h-3"></i>
-                      ${hero.heroClass}
-                    </span>
-                    <span class="text-[11px] text-slate-400 truncate">${hero.clan || 'Sem Clã'}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-4 pt-3.5 border-t border-slate-800/90 flex items-center justify-between">
-                <div>
-                  <p class="text-[10px] uppercase tracking-wider text-slate-400">${metricLabel}</p>
-                  <p class="font-pixel text-base text-amber-300">${metricValue}</p>
-                </div>
-                <div class="text-right">
-                  <p class="text-[10px] uppercase tracking-wider text-slate-400">Nível</p>
-                  <p class="font-pixel text-sm text-slate-200">Nv. ${hero.level}</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // Tabela Geral
-      const tbody = document.getElementById('rankingTableBody');
-      tbody.innerHTML = heroes.map((hero, idx) => {
-        const pos = idx + 1;
-        const cMeta = CLASS_META[hero.heroClass] || CLASS_META['Todas'];
-        return `
-          <tr onclick="openHeroModal('${hero.id}')" class="hover:bg-amber-500/5 transition cursor-pointer group">
-            <td class="py-3.5 px-4 text-center font-pixel text-xs ${pos <= 3 ? 'text-amber-400 font-bold' : 'text-slate-400'}">
-              #${pos}
-            </td>
-            <td class="py-3.5 px-4">
-              <div class="flex items-center gap-3">
-                ${getAvatarSVG(hero.heroClass, pos)}
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-semibold text-slate-100 group-hover:text-amber-300 transition">${hero.name}</span>
-                    ${hero.founderId ? `
-                      <span class="font-pixel text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-300">
-                        Lanterna #${String(hero.founderId).padStart(3, '0')}
-                      </span>
-                    ` : ''}
-                  </div>
-                  <p class="text-xs text-slate-400">${hero.race || 'Humano de Pedraclara'}</p>
-                </div>
-              </div>
-            </td>
-            <td class="py-3.5 px-4">
-              <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg ${cMeta.bg} ${cMeta.color} border ${cMeta.border}">
-                <i data-lucide="${cMeta.icon}" class="w-3.5 h-3.5"></i>
-                ${hero.heroClass}
-              </span>
-            </td>
-            <td class="py-3.5 px-4 text-slate-300 hidden md:table-cell">
-              ${hero.clan || '<span class="text-slate-500">Errante Solitário</span>'}
-            </td>
-            <td class="py-3.5 px-4 text-right font-pixel text-xs text-slate-200">
-              ${hero.level}
-            </td>
-            <td class="py-3.5 px-4 text-right font-pixel text-xs text-amber-300">
-              ${hero.power.toLocaleString('pt-BR')}
-            </td>
-            <td class="py-3.5 px-4 text-right font-pixel text-xs text-slate-300 hidden sm:table-cell">
-              ${hero.arena.toLocaleString('pt-BR')}
-            </td>
-            <td class="py-3.5 px-4 text-center">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-bruma-800 group-hover:bg-amber-500/20 text-slate-300 group-hover:text-amber-300 border border-slate-700 group-hover:border-amber-500/40 transition">
-                <i data-lucide="scroll" class="w-4 h-4"></i>
-              </span>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO DE CRÔNICAS & HISTÓRIAS DOS PERSONAGENS
-    // =========================================================================
-    function renderStories() {
-      const heroes = getFilteredHeroes();
-      const grid = document.getElementById('storiesGrid');
-
-      if (heroes.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full ornate-card rounded-2xl p-8 text-center">
-            <i data-lucide="book-open" class="w-8 h-8 text-amber-400/70 mx-auto mb-2"></i>
-            <p class="font-medieval text-lg text-amber-300">Nenhum pergaminho encontrado</p>
-            <p class="text-sm text-slate-400 mt-1">Cadastre um herói em "Gerenciar Mural" ou ajuste os filtros de busca para ler as histórias.</p>
-          </div>
-        `;
-        lucide.createIcons();
-        return;
-      }
-
-      grid.innerHTML = heroes.map(hero => {
-        const cMeta = CLASS_META[hero.heroClass] || CLASS_META['Todas'];
-        return `
-          <article onclick="openHeroModal('${hero.id}')"
-                   class="ornate-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer hover:border-amber-400/75 transition group">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  ${getAvatarSVG(hero.heroClass)}
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <h3 class="font-medieval font-bold text-lg text-amber-200 group-hover:text-amber-300 transition truncate">
-                        ${hero.name}
-                      </h3>
-                      ${hero.founderId ? `
-                        <span class="font-pixel text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300">
-                          Lanterna #${String(hero.founderId).padStart(3, '0')}
-                        </span>
-                      ` : ''}
-                    </div>
-                    <p class="text-xs text-amber-300/80 truncate">${hero.title || 'Aventureiro de Valbruma'}</p>
-                  </div>
-                </div>
-                <span class="font-pixel text-[10px] px-2 py-1 rounded bg-bruma-950 border border-slate-700 text-slate-300 shrink-0">
-                  Nv. ${hero.level}
-                </span>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2 mt-4">
-                <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded ${cMeta.bg} ${cMeta.color} border ${cMeta.border}">
-                  <i data-lucide="${cMeta.icon}" class="w-3 h-3"></i>
-                  ${hero.heroClass}
-                </span>
-                <span class="text-[11px] px-2.5 py-0.5 rounded bg-bruma-950 border border-slate-800 text-slate-300">
-                  ${hero.race || 'Humano de Pedraclara'}
-                </span>
-                ${hero.clan ? `
-                  <span class="text-[11px] px-2.5 py-0.5 rounded bg-bruma-950 border border-slate-800 text-amber-200/80">
-                    Clã: ${hero.clan}
-                  </span>
-                ` : ''}
-              </div>
-
-              <div class="mt-4 p-3.5 rounded-xl bg-bruma-950/70 border border-slate-800/90">
-                <p class="text-[10px] font-pixel uppercase text-amber-400/90 mb-1.5">História & Crônica</p>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  "${hero.lore || 'Um bravo aventureiro que desafiou a bruma e gravou seu nome na história de Pedraclara.'}"
-                </p>
-              </div>
-            </div>
-
-            <div class="mt-4 pt-3.5 border-t border-slate-800 flex items-center justify-between gap-2 text-xs">
-              <span class="text-slate-400 truncate">
-                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400 inline mr-1"></i>
-                ${hero.signatureGear || 'Equipamento Forjado na Cidadela'}
-              </span>
-              <span class="font-semibold text-amber-300 group-hover:underline shrink-0">
-                Ler ficha →
-              </span>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO DE ITENS ÚNICOS (1/1)
-    // =========================================================================
-    function renderRelics() {
-      const q = searchQuery.trim().toLowerCase();
-      const relics = appData.relics.filter(r => {
-        const matchClass = selectedClass === 'Todas' || r.heroClass === selectedClass;
-        const matchQuery = !q ||
-          r.name.toLowerCase().includes(q) ||
-          r.holder.toLowerCase().includes(q) ||
-          r.type.toLowerCase().includes(q);
-        return matchClass && matchQuery;
-      });
-
-      const grid = document.getElementById('relicsGrid');
-      if (relics.length === 0) {
-        grid.innerHTML = `<div class="col-span-full ornate-card rounded-2xl p-8 text-center text-slate-400">Nenhuma relíquia única corresponde ao filtro atual.</div>`;
-        return;
-      }
-
-      grid.innerHTML = relics.map(relic => {
-        const cMeta = CLASS_META[relic.heroClass] || CLASS_META['Todas'];
-        return `
-          <div onclick="openRelicModal('${relic.id}')"
-               class="ornate-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer hover:border-amber-400/75 transition group">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/25 to-purple-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 animate-float">
-                  <i data-lucide="sparkles" class="w-6 h-6"></i>
-                </div>
-                <span class="font-pixel text-[10px] px-2.5 py-1 rounded bg-purple-500/15 border border-purple-400/40 text-purple-200">
-                  ÚNICO • 1/1
-                </span>
-              </div>
-
-              <h3 class="font-medieval font-bold text-lg text-amber-200 group-hover:text-amber-300 transition mt-4">
-                ${relic.name}
-              </h3>
-              <p class="text-xs text-slate-400 mt-0.5">${relic.type} • ${relic.discoveredAt}</p>
-
-              <p class="text-xs sm:text-sm text-slate-300/90 mt-3 leading-relaxed line-clamp-3">
-                "${relic.lore}"
-              </p>
-
-              <div class="mt-3.5 p-2.5 rounded-xl bg-bruma-950/80 border border-amber-500/20 text-xs text-amber-200/90">
-                <span class="font-semibold text-amber-400">Efeito:</span> ${relic.effect}
-              </div>
-            </div>
-
-            <div class="mt-4 pt-3.5 border-t border-slate-800 flex items-center justify-between">
-              <div>
-                <p class="text-[10px] uppercase tracking-wider text-slate-400">Detentor Atual</p>
-                <p class="font-semibold text-sm text-white flex items-center gap-1.5 mt-0.5">
-                  <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-400"></i>
-                  ${relic.holder}
-                </p>
-              </div>
-              <span class="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded ${cMeta.bg} ${cMeta.color} border ${cMeta.border}">
-                ${relic.heroClass}
-              </span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO DE CAÇADORES DE COLOSSOS
-    // =========================================================================
-    function renderBosses() {
-      const grid = document.getElementById('bossesGrid');
-      if (appData.bosses.length === 0) {
-        grid.innerHTML = `<div class="col-span-full ornate-card rounded-2xl p-8 text-center text-slate-400">Nenhum colosso registrado ainda nas crônicas de Pedraclara.</div>`;
-        return;
-      }
-      grid.innerHTML = appData.bosses.map(boss => `
-        <div class="ornate-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-pixel text-[10px] px-2.5 py-1 rounded bg-rose-500/15 border border-rose-500/40 text-rose-300">
-                ${boss.difficulty}
-              </span>
-              <span class="text-xs text-slate-400">${boss.firstKillDate}</span>
-            </div>
-
-            <h3 class="font-medieval font-bold text-xl text-amber-200 mt-3">${boss.name}</h3>
-            <p class="text-xs text-rose-300/90 font-medium">${boss.subtitle}</p>
-            <p class="text-sm text-slate-300/90 mt-3 leading-relaxed">${boss.lore}</p>
-          </div>
-
-          <div class="mt-5 pt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-bruma-950/80 border border-slate-800">
-              <p class="text-slate-400 text-[11px]">Primeiro Abate (First Kill)</p>
-              <p class="font-semibold text-amber-300 mt-0.5 flex items-center gap-1.5">
-                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-                ${boss.firstKillGuild}
-              </p>
-            </div>
-            <div class="p-3 rounded-xl bg-bruma-950/80 border border-slate-800">
-              <p class="text-slate-400 text-[11px]">Algoz Supremo (Maior Dano)</p>
-              <p class="font-semibold text-rose-300 mt-0.5 flex items-center gap-1.5">
-                <i data-lucide="sword" class="w-3.5 h-3.5"></i>
-                ${boss.mvpHunter}
-              </p>
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO DE CLÃS & 250 LANTERNAS DOS FUNDADORES
-    // =========================================================================
-    function renderClansAndFounders() {
-      const clansGrid = document.getElementById('clansGrid');
-      if (appData.clans.length === 0) {
-        clansGrid.innerHTML = `<div class="col-span-full ornate-card rounded-2xl p-8 text-center text-slate-400">Nenhum clã registrado ainda no domínio de Pedraclara.</div>`;
-      } else {
-        clansGrid.innerHTML = appData.clans.map(clan => `
-          <div class="ornate-card rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-pixel text-[10px] px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300">
-                  #${clan.rank} • [${clan.tag}]
-                </span>
-                <span class="text-xs text-slate-400">${clan.members}/50 membros</span>
-              </div>
-              <h3 class="font-medieval font-bold text-lg text-white mt-3">${clan.name}</h3>
-              <p class="text-xs text-amber-300/90 mt-1">Território: ${clan.territory}</p>
-              <p class="text-xs italic text-slate-400 mt-2.5">"${clan.motto}"</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Líder: <strong class="text-slate-200">${clan.leader}</strong></span>
-              <span class="font-pixel text-amber-400">${clan.warsWon} Cercos Vencidos</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // Mapa das 250 Lanternas dos Fundadores
-      const foundersMap = {};
-      appData.heroes.forEach(h => {
-        if (h.founderId && h.founderId >= 1 && h.founderId <= 250) {
-          foundersMap[h.founderId] = h;
-        }
-      });
-
-      const foundersGrid = document.getElementById('foundersGrid');
-      let cellsHtml = '';
-      for (let i = 1; i <= 250; i++) {
-        const hero = foundersMap[i];
-        const numLabel = String(i).padStart(3, '0');
-        if (hero) {
-          cellsHtml += `
-            <button onclick="openHeroModal('${hero.id}')"
-              title="Lanterna #${numLabel} — ${hero.name}"
-              class="py-2 px-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-200 font-pixel text-[10px] text-center shadow-[0_0_12px_rgba(245,158,11,0.25)] transition cursor-pointer">
-              #${numLabel}
-            </button>
-          `;
-        } else {
-          cellsHtml += `
-            <div title="Lanterna #${numLabel} — Portador Anônimo da Vigília"
-              class="py-2 px-1 rounded-lg bg-bruma-950/70 border border-slate-800/80 text-slate-500 font-pixel text-[10px] text-center select-none">
-              #${numLabel}
-            </div>
-          `;
-        }
-      }
-      foundersGrid.innerHTML = cellsHtml;
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // MODAIS DE DETALHES & GERENCIAMENTO
-    // =========================================================================
-    function openHeroModal(heroId) {
-      const hero = appData.heroes.find(h => h.id === heroId);
-      if (!hero) return;
-
-      const cMeta = CLASS_META[hero.heroClass] || CLASS_META['Todas'];
-      const achievementsHtml = (hero.achievements && hero.achievements.length > 0)
-        ? hero.achievements.map(a => `
-            <li class="flex items-center gap-2 text-xs text-slate-200 bg-bruma-950/80 border border-slate-800 px-3 py-2 rounded-lg">
-              <i data-lucide="award" class="w-4 h-4 text-amber-400 shrink-0"></i>
-              <span>${a}</span>
-            </li>
-          `).join('')
-        : `<li class="text-xs text-slate-400">Crônica recém-inscrita nos arquivos de Pedraclara.</li>`;
-
-      document.getElementById('detailModalContent').innerHTML = `
-        <div class="flex items-center gap-4 pr-8">
-          ${getAvatarSVG(hero.heroClass, 1)}
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="font-medieval font-bold text-2xl text-amber-300">${hero.name}</h3>
-              ${hero.founderId ? `
-                <span class="font-pixel text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200">
-                  Lanterna #${String(hero.founderId).padStart(3, '0')}
-                </span>
-              ` : ''}
-            </div>
-            <p class="text-sm text-amber-200/80">${hero.title || 'Aventureiro de Valbruma'}</p>
-            <div class="flex items-center gap-2 mt-2">
-              <span class="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded ${cMeta.bg} ${cMeta.color} border ${cMeta.border}">
-                <i data-lucide="${cMeta.icon}" class="w-3.5 h-3.5"></i>
-                ${hero.heroClass}
-              </span>
-              <span class="text-xs text-slate-400">• ${hero.race || 'Humano de Pedraclara'}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3 mt-6">
-          <div class="p-3 rounded-xl bg-bruma-950 border border-slate-800 text-center">
-            <p class="text-[10px] uppercase text-slate-400">Nível</p>
-            <p class="font-pixel text-base text-white mt-0.5">${hero.level}</p>
-          </div>
-          <div class="p-3 rounded-xl bg-bruma-950 border border-slate-800 text-center">
-            <p class="text-[10px] uppercase text-slate-400">Poder</p>
-            <p class="font-pixel text-base text-amber-300 mt-0.5">${hero.power.toLocaleString('pt-BR')}</p>
-          </div>
-          <div class="p-3 rounded-xl bg-bruma-950 border border-slate-800 text-center">
-            <p class="text-[10px] uppercase text-slate-400">Arena 1v1</p>
-            <p class="font-pixel text-base text-emerald-300 mt-0.5">${hero.arena.toLocaleString('pt-BR')}</p>
-          </div>
-        </div>
-
-        <div class="mt-5 space-y-4">
-          <div class="p-3.5 rounded-xl bg-bruma-950/90 border border-amber-500/25">
-            <p class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Equipamento Assinatura</p>
-            <p class="text-sm text-slate-100 mt-1 flex items-center gap-2">
-              <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i>
-              ${hero.signatureGear || 'Equipamento Forjado na Cidadela'}
-            </p>
-          </div>
-
-          <div>
-            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">História na Bruma</p>
-            <p class="text-sm text-slate-300 leading-relaxed bg-bruma-950/50 p-3.5 rounded-xl border border-slate-800/80">
-              ${hero.lore || 'Seu nome ecoa pelas muralhas de Pedraclara.'}
-            </p>
-          </div>
-
-          <div>
-            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Feitos Imortais</p>
-            <ul class="space-y-2">${achievementsHtml}</ul>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('detailModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function openRelicModal(relicId) {
-      const relic = appData.relics.find(r => r.id === relicId);
-      if (!relic) return;
-
-      document.getElementById('detailModalContent').innerHTML = `
-        <div class="pr-8">
-          <span class="font-pixel text-[10px] px-2.5 py-1 rounded bg-purple-500/20 border border-purple-400/40 text-purple-200">
-            ARTEFATO ÚNICO • 1 CÓPIA NO SERVIDOR
-          </span>
-          <h3 class="font-medieval font-bold text-2xl text-amber-300 mt-3">${relic.name}</h3>
-          <p class="text-xs text-slate-400 mt-1">${relic.type} • Descoberto em: ${relic.discoveredAt}</p>
-        </div>
-
-        <div class="mt-5 space-y-4">
-          <div class="p-4 rounded-xl bg-bruma-950 border border-amber-500/30">
-            <p class="text-xs text-amber-400 font-semibold uppercase">Propriedade Arcana</p>
-            <p class="text-sm text-amber-100 mt-1">${relic.effect}</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-bruma-950/70 border border-slate-800">
-            <p class="text-xs text-slate-400 font-semibold uppercase">Crônica da Relíquia</p>
-            <p class="text-sm text-slate-300 leading-relaxed mt-1.5">"${relic.lore}"</p>
-          </div>
-
-          <div class="flex items-center justify-between p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
-            <div>
-              <p class="text-[11px] uppercase text-amber-300/80">Detentor Atual</p>
-              <p class="font-medieval font-bold text-lg text-white">${relic.holder}</p>
-            </div>
-            <span class="text-xs px-3 py-1 rounded-lg bg-bruma-950 border border-slate-700 text-amber-300">
-              Classe: ${relic.heroClass}
-            </span>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('detailModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeDetailModal() {
-      const modal = document.getElementById('detailModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Modal Gerenciador
-    function openManageModal() {
-      if (!isAdminLoggedIn()) {
-        openLoginModal();
-        return;
-      }
-      const modal = document.getElementById('manageModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeManageModal() {
-      const modal = document.getElementById('manageModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function switchManageForm(type) {
-      const heroForm = document.getElementById('formAddHero');
-      const relicForm = document.getElementById('formAddRelic');
-      const clanForm = document.getElementById('formAddClan');
-      const tabHero = document.getElementById('mTab-hero');
-      const tabRelic = document.getElementById('mTab-relic');
-      const tabClan = document.getElementById('mTab-clan');
-
-      const activeClass = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500 text-amber-300';
-      const inactiveClass = 'flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer bg-bruma-900 border-slate-700 text-slate-400';
-
-      heroForm.classList.toggle('hidden', type !== 'hero');
-      relicForm.classList.toggle('hidden', type !== 'relic');
-      clanForm.classList.toggle('hidden', type !== 'clan');
-
-      tabHero.className = type === 'hero' ? activeClass : inactiveClass;
-      tabRelic.className = type === 'relic' ? activeClass : inactiveClass;
-      tabClan.className = type === 'clan' ? activeClass : inactiveClass;
-    }
-
-    function handleAddHero(e) {
-      e.preventDefault();
-      if (!isAdminLoggedIn()) {
-        showToast('Acesso negado. Faça login como administrador.');
-        return openLoginModal();
-      }
-      const fd = new FormData(e.target);
-      const founderRaw = fd.get('founderId');
-      const newHero = {
-        id: 'h_' + Date.now(),
-        name: fd.get('name').trim(),
-        title: fd.get('title').trim() || 'Herói de Pedraclara',
-        heroClass: fd.get('heroClass'),
-        race: fd.get('race').trim() || 'Humano de Pedraclara',
-        clan: fd.get('clan').trim(),
-        level: Number(fd.get('level')) || 1,
-        power: Number(fd.get('power')) || 1000,
-        arena: Number(fd.get('arena')) || 1000,
-        founderId: founderRaw ? Math.min(250, Math.max(1, Number(founderRaw))) : null,
-        signatureGear: fd.get('signatureGear').trim() || 'Equipamento Forjado na Bruma',
-        achievements: ['Inscrito nos Arquivos Eternos de Pedraclara'],
-        lore: fd.get('lore').trim() || 'Um bravo aventureiro que desafiou a bruma e gravou seu nome na história.'
-      };
-
-      appData.heroes.push(newHero);
-      saveData();
-      renderAll();
-      e.target.reset();
-      closeManageModal();
-      switchTab('rankings');
-      showToast(`Herói "${newHero.name}" inscrito no Mural da Fama!`);
-    }
-
-    function handleAddRelic(e) {
-      e.preventDefault();
-      if (!isAdminLoggedIn()) {
-        showToast('Acesso negado. Faça login como administrador.');
-        return openLoginModal();
-      }
-      const fd = new FormData(e.target);
-      const newRelic = {
-        id: 'r_' + Date.now(),
-        name: fd.get('name').trim(),
-        type: fd.get('type').trim(),
-        holder: fd.get('holder').trim(),
-        heroClass: fd.get('heroClass'),
-        discoveredAt: fd.get('discoveredAt').trim() || 'Era da Lanterna',
-        effect: fd.get('effect').trim(),
-        lore: fd.get('lore').trim()
-      };
-
-      appData.relics.unshift(newRelic);
-      saveData();
-      renderAll();
-      e.target.reset();
-      closeManageModal();
-      switchTab('relics');
-      showToast(`Relíquia Única "${newRelic.name}" consagrada!`);
-    }
-
-    function handleAddClan(e) {
-      e.preventDefault();
-      if (!isAdminLoggedIn()) {
-        showToast('Acesso negado. Faça login como administrador.');
-        return openLoginModal();
-      }
-      const fd = new FormData(e.target);
-      const newClan = {
-        id: 'c_' + Date.now(),
-        name: fd.get('name').trim(),
-        tag: fd.get('tag').trim().toUpperCase(),
-        leader: fd.get('leader').trim(),
-        territory: fd.get('territory').trim(),
-        rank: Number(fd.get('rank')) || (appData.clans.length + 1),
-        members: Math.min(50, Math.max(1, Number(fd.get('members')) || 1)),
-        warsWon: Math.max(0, Number(fd.get('warsWon')) || 0),
-        motto: fd.get('motto').trim()
-      };
-
-      appData.clans.push(newClan);
-      appData.clans.sort((a, b) => a.rank - b.rank);
-      saveData();
-      renderAll();
-      e.target.reset();
-      closeManageModal();
-      switchTab('clans');
-      showToast(`Clã "${newClan.name}" [${newClan.tag}] registrado no Mural!`);
-    }
-
-    function copyJsonData() {
-      const jsonStr = JSON.stringify(appData, null, 2);
-      const textarea = document.createElement('textarea');
-      textarea.value = jsonStr;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('JSON do Mural copiado para a área de transferência!');
-      } catch (err) {
-        showToast('Erro ao copiar JSON.');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // Exportar backup em arquivo .json para guardar com segurança
-    function exportBackupFile() {
-      if (!isAdminLoggedIn()) {
-        showToast('Acesso negado. Faça login como administrador.');
-        return openLoginModal();
-      }
-      const jsonStr = JSON.stringify(appData, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `valbruma-mural-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Arquivo de backup baixado com sucesso!');
-    }
-
-    function triggerImportBackup() {
-      if (!isAdminLoggedIn()) {
-        showToast('Acesso negado. Faça login como administrador.');
-        return openLoginModal();
-      }
-      document.getElementById('importBackupInput').click();
-    }
-
-    function handleImportBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!parsed || !Array.isArray(parsed.heroes) || !Array.isArray(parsed.relics)) {
-            showToast('Arquivo de backup inválido.');
-            return;
-          }
-          appData = {
-            heroes: parsed.heroes || [],
-            relics: parsed.relics || [],
-            bosses: parsed.bosses || [],
-            clans: parsed.clans || []
-          };
-          saveData();
-          renderAll();
-          showToast('Backup importado! Seus registros foram restaurados.');
-        } catch (err) {
-          showToast('Erro ao ler o arquivo de backup.');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    }
-
-    // Trava de confirmação em duas etapas para Restaurar Crônicas Originais
-    let resetArmed = false;
-    let resetConfirmTimer = null;
-
-    function resetDefaultData() {
-      if (!isAdminLoggedIn()) {
-        showToast('Acesso negado. Faça login como administrador.');
-        return openLoginModal();
-      }
-      const btn = document.getElementById('resetDataBtn');
-      const btnText = document.getElementById('resetDataBtnText');
-
-      if (!resetArmed) {
-        resetArmed = true;
-        btn.classList.remove('bg-rose-950/60', 'border-rose-500/30', 'text-rose-300');
-        btn.classList.add('bg-rose-600', 'border-rose-400', 'text-white', 'font-bold');
-        if (btnText) btnText.textContent = 'Confirmar limpeza?';
-        showToast('Clique novamente em 5s para confirmar a limpeza do Mural.');
-        clearTimeout(resetConfirmTimer);
-        resetConfirmTimer = setTimeout(() => {
-          resetArmed = false;
-          btn.classList.add('bg-rose-950/60', 'border-rose-500/30', 'text-rose-300');
-          btn.classList.remove('bg-rose-600', 'border-rose-400', 'text-white', 'font-bold');
-          if (btnText) btnText.textContent = 'Restaurar Crônicas Originais';
-        }, 5000);
-        return;
-      }
-
-      clearTimeout(resetConfirmTimer);
-      resetArmed = false;
-      btn.classList.add('bg-rose-950/60', 'border-rose-500/30', 'text-rose-300');
-      btn.classList.remove('bg-rose-600', 'border-rose-400', 'text-white', 'font-bold');
-      if (btnText) btnText.textContent = 'Restaurar Crônicas Originais';
-
-      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveData();
-      renderAll();
-      closeManageModal();
-      showToast('Crônicas originais de Valbruma restauradas!');
-    }
-
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-bruma-900 border border-amber-500/60 text-amber-200 text-xs sm:text-sm shadow-2xl';
-      toast.innerHTML = `<i data-lucide="flame" class="w-4 h-4 text-amber-400 shrink-0"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      lucide.createIcons();
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    // =========================================================================
-    // BUSCA E ATUALIZAÇÃO GLOBAL
-    // =========================================================================
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
-      renderAll();
-    });
-
-    function clearSearch() {
-      searchQuery = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      renderAll();
-    }
-
-    function updateStats() {
-      document.getElementById('statTotalHeroes').textContent = appData.heroes.length;
-      document.getElementById('statTotalRelics').textContent = appData.relics.length;
-    }
-
-    function renderAll() {
-      updateStats();
-      renderRankings();
-      renderStories();
-      renderRelics();
-      renderClansAndFounders();
-    }
-
-    // Fechar modais ao clicar fora
-    ['detailModal', 'manageModal', 'loginModal', 'changePasswordModal'].forEach(id => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) {
-          e.target.classList.add('hidden');
-          e.target.classList.remove('flex');
-        }
-      });
-    });
-
-    // =========================================================================
-    // PARTÍCULAS DE BRASA & LUZ DE LANTERNA NO FUNDO (CANVAS RESPONSIVO)
-    // =========================================================================
-    function initEmberCanvas() {
-      const canvas = document.getElementById('emberCanvas');
-      const ctx = canvas.getContext('2d');
-      let embers = [];
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-
-      function createEmbers() {
-        const count = Math.min(45, Math.floor(window.innerWidth / 28));
-        embers = Array.from({ length: count }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          size: Math.random() * 2.2 + 1,
-          speedY: -(Math.random() * 0.35 + 0.12),
-          speedX: (Math.random() - 0.5) * 0.25,
-          alpha: Math.random() * 0.6 + 0.2
-        }));
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        embers.forEach(p => {
-          p.x += p.speedX;
-          p.y += p.speedY;
-          if (p.y < -10) {
-            p.y = canvas.height + 10;
-            p.x = Math.random() * canvas.width;
-          }
-          ctx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
-          // Estilo quadrado sutil remetendo a pixel-art
-          ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.ceil(p.size), Math.ceil(p.size));
-        });
-        requestAnimationFrame(animate);
-      }
-
-      window.addEventListener('resize', () => {
-        resize();
-        createEmbers();
-      });
-
-      resize();
-      createEmbers();
-      animate();
-    }
-
-    // Inicialização
-    window.addEventListener('DOMContentLoaded', () => {
-      renderClassFilters();
-      setRankingSort('power');
-      switchTab('home');
-      updateAuthUI();
-      renderAll();
-      initEmberCanvas();
-    });
-  </script>
+      <p class="text-[10px] text-stone-600 leading-5">A senha está no início do JavaScript, na constante <code>ADMIN_PASSWORD</code>. Como este site é estático, a senha é apenas uma barreira visual local — não substitui autenticação de servidor.</p>
+      <button id="logoutBtn" class="text-xs text-stone-500 hover:text-stone-300">Bloquear painel</button>
+    </div>`);
+  document.querySelectorAll('[data-admin-list]').forEach(btn=>btn.addEventListener('click',()=>showAdminList(btn.dataset.adminList)));
+  document.getElementById('exportBtn').addEventListener('click',exportBackup);
+  document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+  document.getElementById('importFile').addEventListener('change',importBackup);
+  document.getElementById('resetBtn').addEventListener('click',confirmReset);
+  document.getElementById('logoutBtn').addEventListener('click',()=>{adminUnlocked=false;closeModal();toast('Painel bloqueado.');});
+}
+function adminButton(icon,label,key){return `<button data-admin-list="${key}" class="btn-muted rounded-xl p-4 text-left flex items-center gap-3"><i data-lucide="${icon}" class="w-5 h-5 text-amber-500"></i><span class="text-sm">${label}</span><i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-stone-600"></i></button>`;}
+const COLLECTIONS={heroes:{label:'Heróis',singular:'Herói'},clans:{label:'Clãs',singular:'Clã'},relics:{label:'Relíquias',singular:'Relíquia'},messages:{label:'Mensagens do Altar',singular:'Mensagem'}};
+function showAdminList(key){
+  if(!adminUnlocked||!COLLECTIONS[key])return;
+  const items=data[key];
+  openModal(COLLECTIONS[key].label,`<div class="flex items-center justify-between gap-3 mb-4"><p class="text-xs text-stone-500">${items.length} registro(s)</p><button id="addRecord" class="btn-gold rounded-lg px-3 py-2 text-xs flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Adicionar</button></div><div class="space-y-2" id="adminRecords">${items.map(item=>`<div class="border border-stone-700 rounded-xl p-3 flex items-center gap-3"><div class="min-w-0 flex-1"><p class="text-sm text-parchment truncate">${esc(item.name||item.title||'Inscrição')}</p><p class="text-[10px] text-stone-500 truncate">${esc(item.class||item.category||item.motto||item.rarity||'Registro')}</p></div><button class="btn-muted rounded-lg p-2" data-edit="${esc(item.id)}" aria-label="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button><button class="btn-muted rounded-lg p-2 text-rose-300" data-delete="${esc(item.id)}" aria-label="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('')||'<p class="text-sm text-stone-500 py-5 text-center">Nenhum registro.</p>'}</div><button id="backAdmin" class="text-xs text-stone-500 mt-5">← Voltar ao painel</button>`);
+  document.getElementById('backAdmin').addEventListener('click',showAdminPanel);
+  document.getElementById('addRecord').addEventListener('click',()=>showRecordForm(key,null));
+  document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>showRecordForm(key,b.dataset.edit)));
+  document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>confirmDelete(key,b.dataset.delete)));
+}
+function formField(label,name,value='',type='text',required=true,extra=''){
+  return `<div><label class="block text-xs text-stone-300 mb-2" for="f_${name}">${label}${required?' <span class="text-amber-400">*</span>':''}</label><input id="f_${name}" name="${name}" class="field" type="${type}" value="${esc(value)}" ${required?'required':''} ${extra}></div>`;
+}
+function showRecordForm(key,id){
+  const old=id?data[key].find(x=>x.id===id):{};
+  if(id&&!old)return;
+  let fields='';
+  if(key==='heroes') fields=formField('Nome','name',old.name)+formField('Classe / título','class',old.class)+formField('Nível ou feito principal','level',old.level)+formField('Clã','clan',old.clan,false)+`<div><label class="block text-xs text-stone-300 mb-2">História / descrição</label><textarea name="description" class="field" required>${esc(old.description||'')}</textarea></div>`;
+  if(key==='clans') fields=formField('Nome do clã','name',old.name)+formField('Emblema (emoji)','emblem',old.emblem||'⚑')+formField('Lema','motto',old.motto)+formField('Líder','leader',old.leader)+formField('Número de membros','members',old.members??0,'number')+`<div><label class="block text-xs text-stone-300 mb-2">Descrição</label><textarea name="description" class="field" required>${esc(old.description||'')}</textarea></div>`;
+  if(key==='relics') fields=formField('Nome da relíquia','name',old.name)+`<div><label class="block text-xs text-stone-300 mb-2">Raridade</label><select name="rarity" class="field"><option ${old.rarity==='comum'?'selected':''}>comum</option><option ${old.rarity==='raro'?'selected':''}>raro</option><option ${old.rarity==='épico'?'selected':''}>épico</option><option ${old.rarity==='lendário'?'selected':''}>lendário</option></select></div>`+formField('Portador atual','holder',old.holder)+formField('Origem','origin',old.origin)+`<div><label class="block text-xs text-stone-300 mb-2">Efeito / lore</label><textarea name="lore" class="field" required>${esc(old.lore||'')}</textarea></div>`;
+  if(key==='messages') fields=formField('Nome do viajante','name',old.name)+formField('Classe ou título','title',old.title,false)+`<div><label class="block text-xs text-stone-300 mb-2">Categoria</label><select name="category" class="field">${['Homenagem','Desafio','Lenda','Recado'].map(c=>`<option ${old.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div><label class="block text-xs text-stone-300 mb-2">Mensagem (máx. 280 caracteres)</label><textarea name="message" maxlength="280" class="field" required>${esc(old.message||'')}</textarea></div>`;
+  openModal((id?'Editar ':'Adicionar ')+COLLECTIONS[key].singular,`<form id="recordForm" class="space-y-4">${fields}<div class="flex gap-2 pt-2"><button type="button" id="cancelRecord" class="btn-muted rounded-lg py-3 flex-1 text-sm">Cancelar</button><button class="btn-gold rounded-lg py-3 flex-1 text-sm">Salvar registro</button></div></form>`);
+  document.getElementById('cancelRecord').addEventListener('click',()=>showAdminList(key));
+  document.getElementById('recordForm').addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(e.currentTarget);const obj=Object.fromEntries(fd.entries());
+    if(key==='clans')obj.members=Math.max(0,Number(obj.members)||0);
+    if(key==='messages'){obj.date=old.date||new Date().toISOString();obj.likes=Number(old.likes)||0;}
+    obj.id=old.id||uid(key[0]);
+    if(id){const index=data[key].findIndex(x=>x.id===id);data[key][index]=obj;}else data[key].unshift(obj);
+    saveData();renderAll();toast('Registro salvo no mural.');showAdminList(key);
+  });
+}
+function confirmDelete(key,id){
+  const item=data[key].find(x=>x.id===id);if(!item)return;
+  openModal('Excluir registro?',`<p class="text-sm text-stone-300 leading-6">Deseja realmente apagar <strong class="text-parchment">${esc(item.name||item.title||'esta inscrição')}</strong>? Esta ação não poderá ser desfeita sem um backup.</p><div class="flex gap-2 mt-6"><button id="keepRecord" class="btn-muted rounded-lg py-3 flex-1 text-sm">Cancelar</button><button id="deleteRecord" class="rounded-lg py-3 flex-1 text-sm bg-rose-900/70 text-rose-100">Excluir</button></div>`);
+  document.getElementById('keepRecord').addEventListener('click',()=>showAdminList(key));
+  document.getElementById('deleteRecord').addEventListener('click',()=>{data[key]=data[key].filter(x=>x.id!==id);saveData();renderAll();toast('Registro removido.');showAdminList(key);});
+}
+function confirmReset(){
+  openModal('Restaurar dados padrão',`<p class="text-sm text-stone-300 leading-6">Todos os dados locais serão substituídos pelos registros originais de Valbruma. Exporte um backup antes, se quiser preservar suas alterações.</p><div class="flex gap-2 mt-6"><button id="cancelReset" class="btn-muted rounded-lg py-3 flex-1 text-sm">Manter dados</button><button id="doReset" class="rounded-lg py-3 flex-1 text-sm bg-rose-900/70 text-rose-100">Restaurar padrão</button></div>`);
+  document.getElementById('cancelReset').addEventListener('click',showAdminPanel);
+  document.getElementById('doReset').addEventListener('click',()=>{data=clone(DEFAULT_DATA);saveData();renderAll();toast('Dados padrão restaurados.');showAdminPanel();});
+}
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='valbruma-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Backup JSON exportado.');
+}
+function importBackup(event){
+  const file=event.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(reader.result);
+      if(!parsed||!['heroes','clans','relics','messages'].every(k=>Array.isArray(parsed[k])))throw new Error('Estrutura inválida');
+      data={heroes:parsed.heroes,clans:parsed.clans,relics:parsed.relics,messages:parsed.messages};
+      saveData();renderAll();toast('Backup importado com sucesso.');showAdminPanel();
+    }catch(err){toast('Arquivo inválido. Verifique o JSON exportado pelo mural.','error');}
+    event.target.value='';
+  };
+  reader.onerror=()=>toast('Não foi possível ler o arquivo.','error');
+  reader.readAsText(file);
+}
+
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.go)));
+document.querySelectorAll('[data-nav]').forEach(button=>button.addEventListener('click',e=>{e.preventDefault();setTab('inicio');}));
+document.getElementById('adminShortcut').addEventListener('click',()=>adminUnlocked?showAdminPanel():showLogin());
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalRoot').addEventListener('click',e=>{if(e.target.id==='modalRoot')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('heroSearch').addEventListener('input',renderHeroes);
+document.getElementById('heroFilter').addEventListener('change',renderHeroes);
+document.getElementById('messageSearch').addEventListener('input',renderMessages);
+document.getElementById('messageFilter').addEventListener('change',renderMessages);
+document.getElementById('visitorMessage').addEventListener('input',e=>document.getElementById('charCount').textContent=e.target.value.length+'/280');
+document.getElementById('messageForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('visitorName').value.trim();
+  const message=document.getElementById('visitorMessage').value.trim();
+  if(!name||!message){toast('Preencha seu nome e sua mensagem.','error');return;}
+  if(message.length>280){toast('A mensagem ultrapassa 280 caracteres.','error');return;}
+  data.messages.unshift({id:uid('m'),name,title:document.getElementById('visitorTitle').value.trim(),category:document.getElementById('messageCategory').value,message,date:new Date().toISOString(),likes:0});
+  saveData();e.currentTarget.reset();document.getElementById('charCount').textContent='0/280';renderAll();toast('Sua inscrição foi gravada no Altar.');
+});
+document.getElementById('messageFeed').addEventListener('click',e=>{
+  const button=e.target.closest('[data-like]');if(!button)return;
+  const message=data.messages.find(m=>m.id===button.dataset.like);if(!message)return;
+  message.likes=(Number(message.likes)||0)+1;saveData();renderMessages();toast('Sua reverência foi registrada.');
+});
+
+renderAll();
+</script>
 </body>
 </html>

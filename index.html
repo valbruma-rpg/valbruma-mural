@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#070c12" />
-  <meta name="description" content="Mural da Fama de Valbruma — crônicas, heróis, clãs e relíquias de um reino esquecido." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070c12">
+  <meta name="description" content="Mural da Fama de Valbruma — crônicas, heróis, clãs e relíquias de um reino esquecido.">
   <title>Mural da Fama de Valbruma</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,38 +13,255 @@
       theme: {
         extend: {
           colors: {
-            void: "#070c12",
-            stoneink: "#0e1722",
-            slatewood: "#162433",
-            parchment: "#f2ead8",
-            mutedgold: "#ffb84d",
-            ember: "#9c5a12",
-            emeralddeep: "#1d4f49",
-            wine: "#5c2532",
+            void: '#070c12', stoneink: '#0e1722', slatewood: '#162433',
+            parchment: '#f2ead8', mutedgold: '#ffb84d', ember: '#9c5a12',
+            emeralddeep: '#1d4f49', wine: '#5c2532'
           },
           fontFamily: {
-            cinzel: ["Cinzel", "serif"],
-            pixel: ["Silkscreen", "monospace"],
-            reading: ["Inter", "sans-serif"],
+            cinzel: ['Cinzel', 'serif'],
+            pixel: ['Silkscreen', 'monospace'],
+            reading: ['Inter', 'sans-serif']
           },
           boxShadow: {
-            glow: "0 0 28px rgba(255,184,77,.24)",
-            insetstone: "inset 0 2px 0 rgba(255,240,194,.12)",
-          },
-        },
-      },
+            glow: '0 0 28px rgba(255,184,77,.24)',
+            insetstone: 'inset 0 2px 0 rgba(255,240,194,.12)'
+          }
+        }
+      }
     };
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     :root {
-      color-scheme:
+      color-scheme: dark;
+      --bg-bruma: #070c12;
+      --panel-pedra: #0e1722;
+      --panel-pedra-2: #162433;
+      --borda-ferro: #3a5169;
+      --borda-sombra: #030609;
+      --lanterna: #ffb84d;
+      --lanterna-borda: #fff0c2;
+      --lanterna-escura: #9c5a12;
+      --bruma-ciano: #49a6b8;
+      --texto-claro: #f2ead8;
+      --texto-suave: #9db0c4;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse 75% 40% at 50% 0%, rgba(255,184,77,.20), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 15% 55%, rgba(73,166,184,.18), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 88% 35%, rgba(36,92,118,.22), transparent 70%),
+        linear-gradient(180deg, #0b1622 0%, var(--bg-bruma) 55%, #04070b 100%);
+      color: var(--texto-claro);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      z-index: -1;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(242,234,216,.03) 0px,
+          rgba(242,234,216,.03) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+    .lantern-bar {
+      height: 5px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--lanterna-borda) 0 12px,
+          var(--lanterna) 12px 26px,
+          #13202e 26px 48px,
+          var(--bruma-ciano) 48px 54px,
+          #091018 54px 96px
+        );
+      box-shadow: 0 0 18px rgba(255,184,77,.35);
+    }
+    .pixel-art { image-rendering: pixelated; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .stone-panel {
+      background: linear-gradient(180deg, var(--panel-pedra-2), var(--panel-pedra));
+      border: 2px solid var(--borda-ferro);
+      border-radius: 2px !important;
+      box-shadow:
+        0 0 0 2px var(--borda-sombra),
+        inset 0 2px 0 rgba(255,240,194,.12),
+        inset 0 -2px 0 rgba(0,0,0,.55),
+        5px 5px 0 var(--borda-sombra);
+    }
+    .gold-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--bruma-ciano), var(--lanterna), var(--bruma-ciano), transparent);
+      opacity: .9;
+    }
+    .nav-btn {
+      font-family: 'Silkscreen', monospace;
+      font-size: .68rem;
+      letter-spacing: .04em;
+      color: var(--texto-suave);
+      background: #0a121b;
+      border: 2px solid #283a4d;
+      border-radius: 2px !important;
+      box-shadow: 0 0 0 2px var(--borda-sombra), 3px 3px 0 var(--borda-sombra);
+      transition: .14s ease;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--lanterna-borda);
+      background: #142738;
+      border-color: var(--lanterna);
+      box-shadow: 0 0 0 2px var(--borda-sombra), 0 0 16px rgba(255,184,77,.25), 3px 3px 0 var(--borda-sombra);
+    }
+    .btn-gold {
+      font-family: 'Silkscreen', monospace;
+      letter-spacing: .04em;
+      background: linear-gradient(180deg, var(--lanterna-borda), var(--lanterna) 55%, var(--lanterna-escura) 100%);
+      color: #120d05;
+      font-weight: 700;
+      border: 2px solid var(--lanterna-borda);
+      border-radius: 2px !important;
+      box-shadow: 0 0 0 2px var(--borda-sombra), 3px 3px 0 var(--borda-sombra);
+      transition: .14s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.08); transform: translate(-1px, -1px); }
+    .btn-muted {
+      border: 2px solid var(--borda-ferro);
+      background: #0d1621;
+      color: var(--texto-claro);
+      border-radius: 2px !important;
+      box-shadow: 0 0 0 2px var(--borda-sombra), 3px 3px 0 var(--borda-sombra);
+    }
+    .btn-muted:hover {
+      border-color: var(--bruma-ciano);
+      background: rgba(73,166,184,.12);
+    }
+    .field {
+      width: 100%;
+      background: #060b11;
+      border: 2px solid #2b3e52;
+      color: var(--texto-claro);
+      border-radius: 2px !important;
+      padding: 11px 13px;
+      outline: none;
+    }
+    .field:focus {
+      border-color: var(--lanterna);
+      box-shadow: 0 0 0 2px rgba(255,184,77,.18);
+    }
+    .field::placeholder { color: #5f748a; }
+    .eyebrow {
+      font-family: 'Silkscreen', monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--lanterna);
+      font-size: .64rem;
+      font-weight: 700;
+    }
+    .card-hover { transition: transform .14s ease, border-color .14s ease; }
+    .card-hover:hover { transform: translate(-2px, -2px); border-color: var(--lanterna); }
+    .rarity-comum { background: #1e2d3d; color: #d5e2ee; border: 1px solid #4c657d; border-radius: 2px; }
+    .rarity-raro { background: #0f3d4d; color: #9eeeff; border: 1px solid var(--bruma-ciano); border-radius: 2px; }
+    .rarity-épico { background: #331d4d; color: #e5c7ff; border: 1px solid #8a52c7; border-radius: 2px; }
+    .rarity-lendário { background: #4d2e08; color: var(--lanterna-borda); border: 1px solid var(--lanterna); border-radius: 2px; }
+    .toast { animation: toastIn .2s ease-out; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-backdrop { background: rgba(3,6,10,.86); backdrop-filter: blur(5px); }
+    .rune { color: var(--bruma-ciano); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--lanterna); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto!important; animation-duration: .01ms!important; transition-duration: .01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lantern-bar" aria-hidden="true"></div>
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 pt-7">
+    <div class="flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3" aria-label="Valbruma, início" data-nav="inicio">
+        <div class="w-11 h-11 rounded border-2 border-amber-400/60 bg-stoneink flex items-center justify-center text-amber-300 shadow-glow overflow-hidden">
+          <img src="img/logo.png" alt="Valbruma" class="w-9 h-9 object-contain pixel-art" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <i data-lucide="crown" class="w-6 h-6 hidden"></i>
+        </div>
+        <div>
+          <div class="font-cinzel text-sm sm:text-base font-bold tracking-[.16em] text-parchment">VALBRUMA</div>
+          <div class="text-[9px] tracking-[.25em] uppercase text-cyan-300/80">Lanternas de Pedraclara</div>
+        </div>
+      </a>
+      <button id="adminShortcut" class="btn-muted px-3 py-2 text-xs flex items-center gap-2" aria-label="Abrir gerenciamento">
+        <i data-lucide="shield" class="w-4 h-4"></i><span class="hidden sm:inline">Gerenciar mural</span><span class="sm:hidden">Admin</span>
+      </button>
+    </div>
 
-      
+    <div class="text-center py-10 sm:py-14">
+      <div class="eyebrow mb-4">✦ Registro oficial das eras ✦</div>
+      <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#f2ead8]">Mural da Fama<br class="sm:hidden"> de Valbruma</h1>
+      <p class="max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-7 text-slate-300/85">Onde os feitos atravessam os séculos, os nomes resistem à névoa e cada palavra encontra seu lugar na eternidade.</p>
+      <div class="flex items-center justify-center gap-3 mt-6"><span class="gold-line w-14"></span><i data-lucide="swords" class="w-4 h-4 text-amber-400"></i><span class="gold-line w-14"></span></div>
+    </div>
+
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pb-5" aria-label="Navegação principal">
+      <button class="nav-btn active px-3 py-3 flex items-center justify-center gap-2" data-tab="inicio"><i data-lucide="castle" class="w-4 h-4"></i> Início</button>
+      <button class="nav-btn px-3 py-3 flex items-center justify-center gap-2" data-tab="herois"><i data-lucide="swords" class="w-4 h-4"></i> Heróis</button>
+      <button class="nav-btn px-3 py-3 flex items-center justify-center gap-2" data-tab="clans"><i data-lucide="flag" class="w-4 h-4"></i> Clãs</button>
+      <button class="nav-btn px-3 py-3 flex items-center justify-center gap-2" data-tab="reliquias"><i data-lucide="gem" class="w-4 h-4"></i> Relíquias</button>
+      <button class="nav-btn px-3 py-3 flex items-center justify-center gap-2 col-span-2 sm:col-span-1" data-tab="altar"><i data-lucide="book-open" class="w-4 h-4"></i> Chat do Altar</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+    <section id="view-inicio" class="view space-y-8">
+      <div class="stone-panel p-5 sm:p-8 relative overflow-hidden border-l-4 border-l-amber-400">
+        <div class="absolute -right-8 -top-10 opacity-[.06]"><i data-lucide="crown" class="w-64 h-64"></i></div>
+        <div class="relative">
+          <div class="eyebrow text-cyan-300">A memória de Valbruma</div>
+          <h2 class="font-cinzel text-2xl sm:text-3xl text-parchment mt-2">A história é escrita pelos que ousam.</h2>
+          <p class="text-slate-300/85 text-sm leading-7 mt-3 max-w-3xl">Sob as torres antigas, o Conselho mantém este registro para que nenhum juramento, conquista ou sacrifício seja apagado. Explore os nomes gravados em pedra e deixe sua própria crônica no Altar da Fama.</p>
+          <button class="btn-gold px-5 py-3 mt-6 text-xs inline-flex items-center gap-2" data-go="altar">Deixar uma inscrição <i data-lucide="arrow-up-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-5">
+        <div class="stone-panel p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-5"><div><div class="eyebrow">Ecos recentes</div><h3 class="font-cinzel text-xl text-parchment mt-1">Últimas inscrições</h3></div><i data-lucide="scroll-text" class="w-6 h-6 text-cyan-300"></i></div>
+          <div id="recentMessages" class="space-y-3"></div>
+          <button class="text-amber-300 text-xs mt-5 hover:text-amber-200" data-go="altar">Ler todas as crônicas →</button>
+        </div>
+        <div class="stone-panel p-5 sm:p-6">
+          <div class="eyebrow">O legado permanece</div><h3 class="font-cinzel text-xl text-parchment mt-1 mb-4">Em destaque</h3>
+          <div id="featuredHero"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-herois" class="view hidden space-y-6">
+      <div><div class="eyebrow">Nomes que desafiaram a névoa</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Heróis &amp; Lendas</h2><p class="text-slate-400 text-sm mt-2">Os feitos daqueles cuja coragem se tornou parte do reino.</p></div>
+      <div class="stone-panel p-4 grid sm:grid-cols-[1fr_220px] gap-3">
+        <label class="relative"><span class="sr-only">Buscar herói</span><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400"></i><input id="heroSearch" class="field pl-9" placeholder="Buscar por nome, clã ou feito..."></label>
+        <select id="heroFilter" class="field" aria-label="Filtrar por classe"><option value="">Todas as classes</option></select>
+      </div>
+      <div id="heroGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="view-clans" class="view hidden space-y-6">
+      <div><div class="eyebrow">Estandartes sob o mesmo juramento</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Clãs &amp; Guildas</h2><p class="text-slate-400 text-sm mt-2">Companhias unidas por sangue, propósito ou promessa.</p></div>
+      <div id="clanGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section id="view-reliquias" class="view hidden space-y-6">
+      <div><div class="eyebrow">Vestígios de eras esquecidas</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Relíquias &amp; Artefatos</h2><p class="text-slate-400 text-sm mt-2">Objetos cujo poder cobra sempre um preço.</p></div>
+      <div id="relicGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+  </main>

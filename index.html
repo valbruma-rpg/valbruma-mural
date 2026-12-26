@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#070c12" />
-  <meta name="description" content="Mural da Fama de Valbruma — crônicas, heróis, clãs e relíquias de um reino esquecido." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070c12">
+  <meta name="description" content="Mural da Fama de Valbruma — crônicas, heróis, clãs e relíquias de um reino esquecido.">
   <title>Mural da Fama de Valbruma</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,9 +13,14 @@
       theme: {
         extend: {
           colors: {
-            void: '#070c12', stoneink: '#0e1722', slatewood: '#162433',
-            parchment: '#f2ead8', mutedgold: '#ffb84d', ember: '#9c5a12',
-            emeralddeep: '#1d4f49', wine: '#5c2532'
+            void: '#070c12',
+            stoneink: '#0e1722',
+            slatewood: '#162433',
+            parchment: '#f2ead8',
+            mutedgold: '#ffb84d',
+            ember: '#9c5a12',
+            emeralddeep: '#1d4f49',
+            wine: '#5c2532'
           },
           fontFamily: {
             cinzel: ['Cinzel', 'serif'],
@@ -30,9 +35,9 @@
       }
     };
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -50,8 +55,10 @@
       --texto-claro: #f2ead8;
       --texto-suave: #9db0c4;
     }
+
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       background:
         radial-gradient(ellipse 75% 40% at 50% 0%, rgba(255,184,77,.20), transparent 65%),
@@ -62,6 +69,7 @@
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
     }
+
     body::before {
       content: "";
       position: fixed;
@@ -78,6 +86,7 @@
           transparent 3px
         );
     }
+
     .lantern-bar {
       height: 5px;
       background:
@@ -91,8 +100,10 @@
         );
       box-shadow: 0 0 18px rgba(255,184,77,.35);
     }
+
     .pixel-art { image-rendering: pixelated; }
     .font-cinzel { font-family: 'Cinzel', serif; }
+
     .stone-panel {
       background: linear-gradient(180deg, var(--panel-pedra-2), var(--panel-pedra));
       border: 2px solid var(--borda-ferro);
@@ -103,11 +114,13 @@
         inset 0 -2px 0 rgba(0,0,0,.55),
         5px 5px 0 var(--borda-sombra);
     }
+
     .gold-line {
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--bruma-ciano), var(--lanterna), var(--bruma-ciano), transparent);
       opacity: .9;
     }
+
     .nav-btn {
       font-family: 'Silkscreen', monospace;
       font-size: .68rem;
@@ -125,6 +138,7 @@
       border-color: var(--lanterna);
       box-shadow: 0 0 0 2px var(--borda-sombra), 0 0 16px rgba(255,184,77,.25), 3px 3px 0 var(--borda-sombra);
     }
+
     .btn-gold {
       font-family: 'Silkscreen', monospace;
       letter-spacing: .04em;
@@ -137,6 +151,7 @@
       transition: .14s ease;
     }
     .btn-gold:hover { filter: brightness(1.08); transform: translate(-1px, -1px); }
+
     .btn-muted {
       border: 2px solid var(--borda-ferro);
       background: #0d1621;
@@ -148,6 +163,7 @@
       border-color: var(--bruma-ciano);
       background: rgba(73,166,184,.12);
     }
+
     .field {
       width: 100%;
       background: #060b11;
@@ -162,6 +178,7 @@
       box-shadow: 0 0 0 2px rgba(255,184,77,.18);
     }
     .field::placeholder { color: #5f748a; }
+
     .eyebrow {
       font-family: 'Silkscreen', monospace;
       letter-spacing: .14em;
@@ -170,12 +187,15 @@
       font-size: .64rem;
       font-weight: 700;
     }
+
     .card-hover { transition: transform .14s ease, border-color .14s ease; }
     .card-hover:hover { transform: translate(-2px, -2px); border-color: var(--lanterna); }
+
     .rarity-comum { background: #1e2d3d; color: #d5e2ee; border: 1px solid #4c657d; border-radius: 2px; }
     .rarity-raro { background: #0f3d4d; color: #9eeeff; border: 1px solid var(--bruma-ciano); border-radius: 2px; }
     .rarity-épico { background: #331d4d; color: #e5c7ff; border: 1px solid #8a52c7; border-radius: 2px; }
     .rarity-lendário { background: #4d2e08; color: var(--lanterna-borda); border: 1px solid var(--lanterna); border-radius: 2px; }
+
     .toast { animation: toastIn .2s ease-out; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .modal-backdrop { background: rgba(3,6,10,.86); backdrop-filter: blur(5px); }
@@ -188,11 +208,12 @@
 </head>
 <body>
   <div class="lantern-bar" aria-hidden="true"></div>
+
   <header class="max-w-7xl mx-auto px-4 sm:px-6 pt-7">
     <div class="flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-3" aria-label="Valbruma, início" data-nav="inicio">
         <div class="w-11 h-11 rounded border-2 border-amber-400/60 bg-stoneink flex items-center justify-center text-amber-300 shadow-glow overflow-hidden">
-          <img src="img/logo.png" alt="Valbruma" class="w-9 h-9 object-contain pixel-art" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <img src="img/logo.png" alt="Valbruma" class="w-9 h-9 object-contain pixel-art" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
           <i data-lucide="crown" class="w-6 h-6 hidden"></i>
         </div>
         <div>
@@ -207,7 +228,7 @@
 
     <div class="text-center py-10 sm:py-14">
       <div class="eyebrow mb-4">✦ Registro oficial das eras ✦</div>
-      <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#f2ead8]">Mural da Fama<br class="sm:hidden" /> de Valbruma</h1>
+      <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#f2ead8]">Mural da Fama<br class="sm:hidden"> de Valbruma</h1>
       <p class="max-w-2xl mx-auto mt-4 text-sm sm:text-base leading-7 text-slate-300/85">Onde os feitos atravessam os séculos, os nomes resistem à névoa e cada palavra encontra seu lugar na eternidade.</p>
       <div class="flex items-center justify-center gap-3 mt-6"><span class="gold-line w-14"></span><i data-lucide="swords" class="w-4 h-4 text-amber-400"></i><span class="gold-line w-14"></span></div>
     </div>
@@ -235,76 +256,336 @@
       <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
       <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-5">
         <div class="stone-panel p-5 sm:p-6">
-          <div class="flex items-center justify-between mb-5">
-            <div>
-              <div class="eyebrow">Ecos recentes</div>
-              <h3 class="font-cinzel text-xl text-parchment mt-1">Últimas inscrições</h3>
-            </div>
-            <i data-lucide="scroll-text" class="w-6 h-6 text-cyan-300"></i>
-          </div>
+          <div class="flex items-center justify-between mb-5"><div><div class="eyebrow">Ecos recentes</div><h3 class="font-cinzel text-xl text-parchment mt-1">Últimas inscrições</h3></div><i data-lucide="scroll-text" class="w-6 h-6 text-cyan-300"></i></div>
           <div id="recentMessages" class="space-y-3"></div>
           <button class="text-amber-300 text-xs mt-5 hover:text-amber-200" data-go="altar">Ler todas as crônicas →</button>
         </div>
         <div class="stone-panel p-5 sm:p-6">
-          <div class="eyebrow">O legado permanece</div>
-          <h3 class="font-cinzel text-xl text-parchment mt-1 mb-4">Em destaque</h3>
+          <div class="eyebrow">O legado permanece</div><h3 class="font-cinzel text-xl text-parchment mt-1 mb-4">Em destaque</h3>
           <div id="featuredHero"></div>
         </div>
       </div>
     </section>
 
     <section id="view-herois" class="view hidden space-y-6">
-      <div>
-        <div class="eyebrow">Nomes que desafiaram a névoa</div>
-        <h2 class="font-cinzel text-3xl text-parchment mt-2">Heróis &amp; Lendas</h2>
-        <p class="text-slate-400 text-sm mt-2">Os feitos daqueles cuja coragem se tornou parte do reino.</p>
-      </div>
+      <div><div class="eyebrow">Nomes que desafiaram a névoa</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Heróis &amp; Lendas</h2><p class="text-slate-400 text-sm mt-2">Os feitos daqueles cuja coragem se tornou parte do reino.</p></div>
       <div class="stone-panel p-4 grid sm:grid-cols-[1fr_220px] gap-3">
-        <label class="relative">
-          <span class="sr-only">Buscar herói</span>
-          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400"></i>
-          <input id="heroSearch" class="field pl-9" placeholder="Buscar por nome, clã ou feito..." />
-        </label>
+        <label class="relative"><span class="sr-only">Buscar herói</span><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400"></i><input id="heroSearch" class="field pl-9" placeholder="Buscar por nome, clã ou feito..."></label>
         <select id="heroFilter" class="field" aria-label="Filtrar por classe"><option value="">Todas as classes</option></select>
       </div>
       <div id="heroGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
     <section id="view-clans" class="view hidden space-y-6">
-      <div>
-        <div class="eyebrow">Estandartes sob o mesmo juramento</div>
-        <h2 class="font-cinzel text-3xl text-parchment mt-2">Clãs &amp; Guildas</h2>
-        <p class="text-slate-400 text-sm mt-2">Companhias unidas por sangue, propósito ou promessa.</p>
-      </div>
+      <div><div class="eyebrow">Estandartes sob o mesmo juramento</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Clãs &amp; Guildas</h2><p class="text-slate-400 text-sm mt-2">Companhias unidas por sangue, propósito ou promessa.</p></div>
       <div id="clanGrid" class="grid md:grid-cols-2 gap-4"></div>
     </section>
 
     <section id="view-reliquias" class="view hidden space-y-6">
-      <div>
-        <div class="eyebrow">Vestígios de eras esquecidas</div>
-        <h2 class="font-cinzel text-3xl text-parchment mt-2">Relíquias &amp; Artefatos</h2>
-        <p class="text-slate-400 text-sm mt-2">Objetos cujo poder cobra sempre um preço.</p>
-      </div>
+      <div><div class="eyebrow">Vestígios de eras esquecidas</div><h2 class="font-cinzel text-3xl text-parchment mt-2">Relíquias &amp; Artefatos</h2><p class="text-slate-400 text-sm mt-2">Objetos cujo poder cobra sempre um preço.</p></div>
       <div id="relicGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="view-altar" class="view hidden space-y-6">
+      <div class="text-center"><div class="eyebrow">Livro de visitantes · Crônicas</div><h2 class="font-cinzel text-3xl sm:text-4xl text-parchment mt-2">Chat do Altar da Fama</h2><p class="text-slate-400 text-sm mt-3 max-w-2xl mx-auto leading-6">Aproxime-se do altar. Deixe uma homenagem, um desafio ou um fragmento de sua própria lenda.</p></div>
+      <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-5 items-start">
+        <form id="messageForm" class="stone-panel p-5 sm:p-6 space-y-4">
+          <div><div class="eyebrow">Nova inscrição</div><h3 class="font-cinzel text-xl text-parchment mt-1">Gravar no Altar</h3></div>
+          <div><label for="visitorName" class="block text-xs text-slate-200 mb-2">Nome do herói / viajante <span class="text-amber-300">*</span></label><input id="visitorName" class="field" maxlength="45" required placeholder="Como será lembrado?"></div>
+          <div><label for="visitorTitle" class="block text-xs text-slate-200 mb-2">Classe ou título <span class="text-slate-400">(opcional)</span></label><input id="visitorTitle" class="field" maxlength="55" placeholder="Ex.: Guerreiro de Pedraclara"></div>
+          <div><label for="messageCategory" class="block text-xs text-slate-200 mb-2">Categoria</label><select id="messageCategory" class="field"><option>Homenagem</option><option>Desafio</option><option>Lenda</option><option>Recado</option></select></div>
+          <div><div class="flex justify-between mb-2"><label for="visitorMessage" class="text-xs text-slate-200">Sua mensagem <span class="text-amber-300">*</span></label><span id="charCount" class="text-xs text-slate-400">0/280</span></div><textarea id="visitorMessage" class="field resize-y min-h-32" maxlength="280" required placeholder="Que palavras merecem atravessar as eras?"></textarea></div>
+          <button class="btn-gold w-full py-3 text-xs flex items-center justify-center gap-2" type="submit"><i data-lucide="flame" class="w-4 h-4"></i> Gravar no Altar</button>
+          <p class="text-[11px] text-slate-400 text-center">Sua inscrição ficará salva neste navegador.</p>
+        </form>
+        <div class="space-y-4">
+          <div class="stone-panel p-4 grid sm:grid-cols-[1fr_190px] gap-3">
+            <label class="relative"><span class="sr-only">Buscar inscrições</span><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400"></i><input id="messageSearch" class="field pl-9" placeholder="Buscar nas crônicas..."></label>
+            <select id="messageFilter" class="field" aria-label="Filtrar inscrições"><option value="">Todas as categorias</option><option>Homenagem</option><option>Desafio</option><option>Lenda</option><option>Recado</option></select>
+          </div>
+          <div id="messageFeed" class="space-y-3"></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-slate-400 text-xs">
-    &copy; 2026 Mural da Fama de Valbruma. Todos os direitos reservados.
+  <footer class="border-t-2 border-cyan-500/30 py-7 px-4 text-center bg-[#05090e]">
+    <div class="font-pixel text-xs tracking-[.2em] text-amber-300">[ VALBRUMA · PEDRACLARA ]</div>
+    <p class="text-[11px] text-slate-400 mt-2">A bruma engole, mas não gasta.</p>
   </footer>
 
-  <script>
-    // Exemplo simples para alternar abas (opcional)
-    document.querySelectorAll('button[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const tab = btn.getAttribute('data-tab');
-        document.querySelectorAll('section.view').forEach(section => {
-          section.classList.toggle('hidden', section.id !== 'view-' + tab);
-        });
-      });
-    });
-  </script>
+  <div id="modalRoot" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="stone-panel w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4 mb-5"><div><div class="eyebrow">Conselho de Valbruma</div><h2 id="modalTitle" class="font-cinzel text-xl text-parchment mt-1">Gerenciar mural</h2></div><button id="modalClose" class="btn-muted p-2" aria-label="Fechar janela"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toastRegion" class="fixed bottom-4 right-4 z-[70] space-y-2" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+'use strict';
+
+const DEFAULT_DATA = {
+  heroes: [
+    {id:'h1',name:'Aldren Vhalor',class:'Guerreiro',level:'Nível 42 · Vigia da Torre Sul',clan:'Sentinelas do Véu',description:'Subiu com óleo quente sob chuva de bruma e impediu que a lanterna sul apagasse.'},
+    {id:'h2',name:'Maelis Thorne',class:'Mago',level:'Nível 38 · Selo de Ignavar',clan:'Círculo da Brasa',description:'Mapeou as fendas da Terra de Cinza e manteve os portais de Pedraclara estáveis.'},
+    {id:'h3',name:'Kael Dorn',class:'Arqueiro',level:'Nível 35 · Olho da Muralha',clan:'Sentinelas do Véu',description:'Reconhece cada vulto antes que a névoa encoste nas ameias.'}
+  ],
+  clans: [
+    {id:'c1',name:'Sentinelas do Véu',emblem:'🏮',motto:'Nenhuma lanterna apaga na nossa vigília.',leader:'Aldren Vhalor',members:18,description:'Ordem encarregada das torres e estradas de Pedraclara.'},
+    {id:'c2',name:'Círculo da Brasa',emblem:'🔥',motto:'Da cinza, guardamos o fogo.',leader:'Maelis Thorne',members:11,description:'Estudiosos e conjuradores voltados às ruínas e chefes do mapa.'}
+  ],
+  relics: [
+    {id:'r1',name:'Lanterna do Fundador',rarity:'lendário',holder:'Aldren Vhalor',origin:'Torre Alta de Pedraclara',lore:'Mantém o contorno das trilhas mesmo quando a bruma fecha o horizonte.'},
+    {id:'r2',name:'Bússola de Cinza',rarity:'épico',holder:'Maelis Thorne',origin:'Terra de Cinza',lore:'Aponta para o ponto mais seco da estrada, mas pesa conforme se aproxima de Ignavar.'}
+  ],
+  messages: [
+    {id:'m1',name:'Irmão Odran',title:'Clérigo do Norte',category:'Homenagem',message:'Que as lanternas sigam acesas enquanto houver quem guarde a muralha.',date:'2026-12-24T18:42:00.000Z',likes:12},
+    {id:'m2',name:'Serenya',title:'Ladina Livre',category:'Desafio',message:'Quem atravessa a bruma sem pergaminho de estudo merece o topo do mural.',date:'2026-12-23T21:10:00.000Z',likes:7}
+  ]
+};
+
+const ADMIN_PASSWORD = 'valbruma-2026';
+const STORAGE_KEY = 'valbruma_mural_v1';
+const CATEGORY_META = {
+  Homenagem:{icon:'heart',color:'text-rose-300'},
+  Desafio:{icon:'swords',color:'text-amber-300'},
+  Lenda:{icon:'scroll-text',color:'text-cyan-300'},
+  Recado:{icon:'feather',color:'text-emerald-300'}
+};
+let data = loadData();
+let activeTab = 'inicio';
+let adminUnlocked = false;
+
+function clone(value){ return JSON.parse(JSON.stringify(value)); }
+function loadData(){
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(!saved) return clone(DEFAULT_DATA);
+    const parsed = JSON.parse(saved);
+    if(!parsed || !Array.isArray(parsed.heroes) || !Array.isArray(parsed.clans) || !Array.isArray(parsed.relics) || !Array.isArray(parsed.messages)) throw new Error('Formato inválido');
+    return parsed;
+  } catch(error) {
+    console.warn('Não foi possível ler os dados locais. Usando padrão.', error);
+    return clone(DEFAULT_DATA);
+  }
+}
+function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function esc(value=''){
+  return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function uid(prefix){ return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7); }
+function formatDate(value){
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return 'Data desconhecida';
+  return new Intl.DateTimeFormat('pt-BR',{dateStyle:'medium',timeStyle:'short'}).format(date);
+}
+function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+function toast(message, type='success'){
+  const node = document.createElement('div');
+  node.className = 'toast stone-panel px-4 py-3 text-xs flex items-center gap-2 max-w-xs';
+  node.innerHTML = `<i data-lucide="${type==='error'?'alert-circle':'check-circle-2'}" class="w-4 h-4 ${type==='error'?'text-rose-300':'text-emerald-300'}"></i><span>${esc(message)}</span>`;
+  document.getElementById('toastRegion').appendChild(node); refreshIcons();
+  setTimeout(()=>node.remove(),3200);
+}
+function setTab(tab){
+  activeTab = tab;
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+  const target = document.getElementById('view-'+tab);
+  if(target) target.classList.remove('hidden');
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    const owner = b.closest('button');
+    if(owner) owner.classList.toggle('active', owner.dataset.tab===tab);
+  });
+  renderAll();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function statCard(icon,label,value){
+  return `<div class="stone-panel p-4 sm:p-5 border-t-2 border-t-cyan-400/60"><div class="flex items-center justify-between"><span class="font-pixel text-[10px] uppercase tracking-wider text-slate-400">${label}</span><i data-lucide="${icon}" class="w-5 h-5 text-amber-300"></i></div><div class="font-cinzel text-3xl text-parchment mt-3">${value}</div></div>`;
+}
+function renderHome(){
+  document.getElementById('stats').innerHTML =
+    statCard('swords','Heróis',data.heroes.length)+statCard('flag','Clãs',data.clans.length)+statCard('gem','Relíquias',data.relics.length)+statCard('book-open','Inscrições',data.messages.length);
+  const recent = [...data.messages].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);
+  document.getElementById('recentMessages').innerHTML = recent.length ? recent.map(m=>{
+    const meta=CATEGORY_META[m.category]||CATEGORY_META.Recado;
+    return `<article class="border border-cyan-500/25 p-3 bg-[#070f18]"><div class="flex items-center gap-2"><i data-lucide="${meta.icon}" class="w-4 h-4 ${meta.color}"></i><strong class="text-sm text-parchment">${esc(m.name)}</strong><span class="font-pixel text-[10px] text-amber-300">${esc(m.category)}</span><span class="ml-auto text-[10px] text-slate-400">${formatDate(m.date)}</span></div><p class="text-xs text-slate-300 mt-2 leading-5">${esc(m.message)}</p></article>`;
+  }).join('') : '<p class="text-sm text-slate-400">O altar ainda aguarda sua primeira inscrição.</p>';
+  const hero=data.heroes[0];
+  document.getElementById('featuredHero').innerHTML = hero ? `<div class="w-12 h-12 bg-amber-400/15 border-2 border-amber-400/70 flex items-center justify-center text-amber-300 mb-4"><i data-lucide="shield" class="w-6 h-6"></i></div><h4 class="font-cinzel text-lg text-parchment">${esc(hero.name)}</h4><p class="font-pixel text-[10px] text-cyan-300 mt-1">${esc(hero.class)} · ${esc(hero.clan)}</p><p class="text-sm text-slate-300 leading-6 mt-3">${esc(hero.description)}</p>` : '<p class="text-sm text-slate-400">Nenhum herói registrado.</p>';
+}
+function renderHeroes(){
+  const search=(document.getElementById('heroSearch')?.value||'').toLowerCase();
+  const filter=document.getElementById('heroFilter');
+  const current=filter?.value||'';
+  if(filter){
+    const classes=[...new Set(data.heroes.map(h=>h.class).filter(Boolean))].sort();
+    filter.innerHTML='<option value="">Todas as classes</option>'+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    filter.value=classes.includes(current)?current:'';
+  }
+  const heroes=data.heroes.filter(h=>(!filter?.value||h.class===filter.value)&&[h.name,h.class,h.clan,h.level,h.description].join(' ').toLowerCase().includes(search));
+  document.getElementById('heroGrid').innerHTML=heroes.length?heroes.map(h=>`
+    <article class="stone-panel card-hover p-5">
+      <div class="flex items-start justify-between gap-3"><div class="w-11 h-11 border border-cyan-400/50 bg-[#0d2233] flex items-center justify-center text-cyan-300"><i data-lucide="user-round" class="w-5 h-5"></i></div><span class="font-pixel text-[10px] px-3 py-1 bg-amber-400/15 text-amber-300 border border-amber-400/40">${esc(h.class)}</span></div>
+      <h3 class="font-cinzel text-xl text-parchment mt-4">${esc(h.name)}</h3><p class="text-xs text-amber-300 mt-1">${esc(h.level)}</p>
+      <p class="text-xs text-slate-400 mt-2"><i data-lucide="flag" class="w-3 h-3 inline"></i> ${esc(h.clan||'Sem clã')}</p>
+      <p class="text-sm text-slate-300 leading-6 mt-4">${esc(h.description)}</p>
+    </article>`).join(''):'<div class="stone-panel p-8 text-center text-sm text-slate-400 md:col-span-2 xl:col-span-3">Nenhum herói corresponde à busca.</div>';
+}
+function renderClans(){
+  document.getElementById('clanGrid').innerHTML=data.clans.length?data.clans.map(c=>`
+    <article class="stone-panel card-hover p-5 sm:p-6">
+      <div class="flex gap-4"><div class="w-14 h-14 bg-[#0b2736] border-2 border-cyan-400/40 flex items-center justify-center text-3xl">${esc(c.emblem||'🏮')}</div><div class="min-w-0"><h3 class="font-cinzel text-xl text-parchment">${esc(c.name)}</h3><p class="text-xs italic text-cyan-300 mt-1">“${esc(c.motto)}”</p></div></div>
+      <div class="gold-line my-5"></div><p class="text-sm text-slate-300 leading-6">${esc(c.description)}</p>
+      <div class="grid grid-cols-2 gap-3 mt-5 text-xs"><div><span class="text-slate-400 block mb-1">Líder</span><span class="text-parchment">${esc(c.leader)}</span></div><div><span class="text-slate-400 block mb-1">Membros</span><span class="text-parchment">${Number(c.members)||0} juramentados</span></div></div>
+    </article>`).join(''):'<p class="text-sm text-slate-400">Nenhum clã foi registrado.</p>';
+}
+function renderRelics(){
+  document.getElementById('relicGrid').innerHTML=data.relics.length?data.relics.map(r=>{
+    const rarity=String(r.rarity||'comum').toLowerCase();
+    return `<article class="stone-panel card-hover p-5"><div class="flex items-start justify-between gap-3"><div class="w-11 h-11 bg-[#161a36] border border-cyan-400/40 flex items-center justify-center text-cyan-300"><i data-lucide="gem" class="w-5 h-5"></i></div><span class="rarity-${esc(rarity)} font-pixel text-[10px] uppercase px-3 py-1">${esc(r.rarity)}</span></div><h3 class="font-cinzel text-lg text-parchment mt-4">${esc(r.name)}</h3><p class="text-xs text-amber-300 mt-1">Portador: ${esc(r.holder||'Desconhecido')}</p><p class="text-xs text-slate-400 mt-3"><span class="text-slate-200">Origem:</span> ${esc(r.origin)}</p><div class="gold-line my-4"></div><p class="text-sm text-slate-300 leading-6">${esc(r.lore)}</p></article>`;
+  }).join(''):'<p class="text-sm text-slate-400">Nenhuma relíquia foi catalogada.</p>';
+}
+function renderMessages(){
+  const search=(document.getElementById('messageSearch')?.value||'').toLowerCase();
+  const category=document.getElementById('messageFilter')?.value||'';
+  const messages=[...data.messages].sort((a,b)=>new Date(b.date)-new Date(a.date)).filter(m=>(!category||m.category===category)&&[m.name,m.title,m.message,m.category].join(' ').toLowerCase().includes(search));
+  document.getElementById('messageFeed').innerHTML=messages.length?messages.map(m=>{
+    const meta=CATEGORY_META[m.category]||CATEGORY_META.Recado;
+    return `<article class="stone-panel p-4 sm:p-5"><div class="flex items-start gap-3"><div class="w-9 h-9 shrink-0 bg-[#070f18] border border-cyan-500/40 flex items-center justify-center"><i data-lucide="${meta.icon}" class="w-4 h-4 ${meta.color}"></i></div><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-x-2 gap-y-1"><strong class="text-sm text-parchment">${esc(m.name)}</strong>${m.title?`<span class="text-[11px] text-slate-400">· ${esc(m.title)}</span>`:''}<span class="font-pixel text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-200 border border-cyan-400/30">${esc(m.category)}</span></div><p class="text-[10px] text-slate-400 mt-1">${formatDate(m.date)}</p></div></div><p class="text-sm leading-7 text-slate-200 mt-4 whitespace-pre-wrap break-words">${esc(m.message)}</p><div class="flex justify-end mt-3"><button class="btn-muted px-3 py-2 text-xs flex items-center gap-2" data-like="${esc(m.id)}" aria-label="Reverenciar inscrição de ${esc(m.name)}"><i data-lucide="heart" class="w-3.5 h-3.5 text-rose-300"></i> Reverenciar <span class="text-amber-300">${Number(m.likes)||0}</span></button></div></article>`;
+  }).join(''):'<div class="stone-panel p-8 text-center text-sm text-slate-400">Nenhuma inscrição encontrada. Seja o primeiro a gravar sua história.</div>';
+}
+function renderAll(){ renderHome();renderHeroes();renderClans();renderRelics();renderMessages();refreshIcons(); }
+function openModal(title,content){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=content;
+  const root=document.getElementById('modalRoot');root.classList.remove('hidden');root.classList.add('flex');refreshIcons();
+  const first=root.querySelector('input,select,textarea,button');if(first)first.focus();
+}
+function closeModal(){ const root=document.getElementById('modalRoot');root.classList.add('hidden');root.classList.remove('flex'); }
+function showLogin(){
+  openModal('Acesso ao Conselho',`<form id="loginForm" class="space-y-4"><p class="text-sm text-slate-300">Somente os guardiões do mural podem alterar os registros de Valbruma.</p><div><label class="text-xs text-slate-200 block mb-2" for="adminPass">Senha administrativa</label><input id="adminPass" class="field" type="password" autocomplete="current-password" required placeholder="Digite a senha local"></div><p id="loginError" class="hidden text-xs text-rose-300">Senha incorreta. O Conselho permanece fechado.</p><button class="btn-gold w-full py-3 text-xs" type="submit">Desbloquear painel</button></form>`);
+  document.getElementById('loginForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(document.getElementById('adminPass').value===ADMIN_PASSWORD){adminUnlocked=true;showAdminPanel();}
+    else document.getElementById('loginError').classList.remove('hidden');
+  });
+}
+function showAdminPanel(){
+  if(!adminUnlocked)return showLogin();
+  openModal('Gerenciar Mural',`
+    <div class="space-y-5">
+      <p class="text-sm text-slate-300">Edite o conteúdo publicado neste navegador. Exporte o JSON para atualizar <code class="text-amber-300">DEFAULT_DATA</code>.</p>
+      <div class="grid grid-cols-2 gap-2">
+        ${adminButton('users','Heróis','heroes')}${adminButton('flag','Clãs & Guildas','clans')}
+        ${adminButton('gem','Relíquias','relics')}${adminButton('book-open','Mensagens do Altar','messages')}
+      </div>
+      <div class="gold-line"></div>
+      <div class="grid sm:grid-cols-2 gap-2">
+        <button id="exportBtn" class="btn-muted py-3 text-xs flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Exportar backup (.json)</button>
+        <button id="importBtn" class="btn-muted py-3 text-xs flex items-center justify-center gap-2"><i data-lucide="upload" class="w-4 h-4"></i> Importar backup (.json)</button>
+        <input id="importFile" type="file" accept="application/json,.json" class="hidden">
+        <button id="resetBtn" class="sm:col-span-2 py-3 text-xs border-2 border-rose-800 text-rose-300 hover:bg-rose-950/40 flex items-center justify-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Limpar dados / Restaurar padrão</button>
+      </div>
+      <button id="logoutBtn" class="text-xs text-slate-400 hover:text-slate-200">Bloquear painel</button>
+    </div>`);
+  document.querySelectorAll('[data-admin-list]').forEach(btn=>btn.addEventListener('click',()=>showAdminList(btn.dataset.adminList)));
+  document.getElementById('exportBtn').addEventListener('click',exportBackup);
+  document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+  document.getElementById('importFile').addEventListener('change',importBackup);
+  document.getElementById('resetBtn').addEventListener('click',confirmReset);
+  document.getElementById('logoutBtn').addEventListener('click',()=>{adminUnlocked=false;closeModal();toast('Painel bloqueado.');});
+}
+function adminButton(icon,label,key){return `<button data-admin-list="${key}" class="btn-muted p-4 text-left flex items-center gap-3"><i data-lucide="${icon}" class="w-5 h-5 text-amber-300"></i><span class="text-xs">${label}</span><i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-slate-400"></i></button>`;}
+const COLLECTIONS={heroes:{label:'Heróis',singular:'Herói'},clans:{label:'Clãs',singular:'Clã'},relics:{label:'Relíquias',singular:'Relíquia'},messages:{label:'Mensagens do Altar',singular:'Mensagem'}};
+function showAdminList(key){
+  if(!adminUnlocked||!COLLECTIONS[key])return;
+  const items=data[key];
+  openModal(COLLECTIONS[key].label,`<div class="flex items-center justify-between gap-3 mb-4"><p class="text-xs text-slate-400">${items.length} registro(s)</p><button id="addRecord" class="btn-gold px-3 py-2 text-xs flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Adicionar</button></div><div class="space-y-2">${items.map(item=>`<div class="border border-cyan-500/25 p-3 flex items-center gap-3"><div class="min-w-0 flex-1"><p class="text-sm text-parchment truncate">${esc(item.name||item.title||'Inscrição')}</p><p class="text-[10px] text-slate-400 truncate">${esc(item.class||item.category||item.motto||item.rarity||'Registro')}</p></div><button class="btn-muted p-2" data-edit="${esc(item.id)}" aria-label="Editar"><i data-lucide="pencil" class="w-4 h-4"></i></button><button class="btn-muted p-2 text-rose-300" data-delete="${esc(item.id)}" aria-label="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('')||'<p class="text-sm text-slate-400 py-5 text-center">Nenhum registro.</p>'}</div><button id="backAdmin" class="text-xs text-slate-400 mt-5">← Voltar ao painel</button>`);
+  document.getElementById('backAdmin').addEventListener('click',showAdminPanel);
+  document.getElementById('addRecord').addEventListener('click',()=>showRecordForm(key,null));
+  document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>showRecordForm(key,b.dataset.edit)));
+  document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>confirmDelete(key,b.dataset.delete)));
+}
+function formField(label,name,value='',type='text',required=true,extra=''){
+  return `<div><label class="block text-xs text-slate-200 mb-2" for="f_${name}">${label}${required?' <span class="text-amber-300">*</span>':''}</label><input id="f_${name}" name="${name}" class="field" type="${type}" value="${esc(value)}" ${required?'required':''} ${extra}></div>`;
+}
+function showRecordForm(key,id){
+  const old=id?data[key].find(x=>x.id===id):{};
+  if(id&&!old)return;
+  let fields='';
+  if(key==='heroes') fields=formField('Nome','name',old.name)+formField('Classe / título','class',old.class)+formField('Nível ou feito principal','level',old.level)+formField('Clã','clan',old.clan,false)+`<div><label class="block text-xs text-slate-200 mb-2">História / descrição</label><textarea name="description" class="field" required>${esc(old.description||'')}</textarea></div>`;
+  if(key==='clans') fields=formField('Nome do clã','name',old.name)+formField('Emblema (emoji)','emblem',old.emblem||'🏮')+formField('Lema','motto',old.motto)+formField('Líder','leader',old.leader)+formField('Número de membros','members',old.members??0,'number')+`<div><label class="block text-xs text-slate-200 mb-2">Descrição</label><textarea name="description" class="field" required>${esc(old.description||'')}</textarea></div>`;
+  if(key==='relics') fields=formField('Nome da relíquia','name',old.name)+`<div><label class="block text-xs text-slate-200 mb-2">Raridade</label><select name="rarity" class="field"><option ${old.rarity==='comum'?'selected':''}>comum</option><option ${old.rarity==='raro'?'selected':''}>raro</option><option ${old.rarity==='épico'?'selected':''}>épico</option><option ${old.rarity==='lendário'?'selected':''}>lendário</option></select></div>`+formField('Portador atual','holder',old.holder)+formField('Origem','origin',old.origin)+`<div><label class="block text-xs text-slate-200 mb-2">Efeito / lore</label><textarea name="lore" class="field" required>${esc(old.lore||'')}</textarea></div>`;
+  if(key==='messages') fields=formField('Nome do viajante','name',old.name)+formField('Classe ou título','title',old.title,false)+`<div><label class="block text-xs text-slate-200 mb-2">Categoria</label><select name="category" class="field">${['Homenagem','Desafio','Lenda','Recado'].map(c=>`<option ${old.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div><label class="block text-xs text-slate-200 mb-2">Mensagem (máx. 280 caracteres)</label><textarea name="message" maxlength="280" class="field" required>${esc(old.message||'')}</textarea></div>`;
+  openModal((id?'Editar ':'Adicionar ')+COLLECTIONS[key].singular,`<form id="recordForm" class="space-y-4">${fields}<div class="flex gap-2 pt-2"><button type="button" id="cancelRecord" class="btn-muted py-3 flex-1 text-xs">Cancelar</button><button class="btn-gold py-3 flex-1 text-xs">Salvar registro</button></div></form>`);
+  document.getElementById('cancelRecord').addEventListener('click',()=>showAdminList(key));
+  document.getElementById('recordForm').addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(e.currentTarget);const obj=Object.fromEntries(fd.entries());
+    if(key==='clans')obj.members=Math.max(0,Number(obj.members)||0);
+    if(key==='messages'){obj.date=old.date||new Date().toISOString();obj.likes=Number(old.likes)||0;}
+    obj.id=old.id||uid(key[0]);
+    if(id){const index=data[key].findIndex(x=>x.id===id);data[key][index]=obj;}else data[key].unshift(obj);
+    saveData();renderAll();toast('Registro salvo no mural.');showAdminList(key);
+  });
+}
+function confirmDelete(key,id){
+  const item=data[key].find(x=>x.id===id);if(!item)return;
+  openModal('Excluir registro?',`<p class="text-sm text-slate-300 leading-6">Deseja realmente apagar <strong class="text-parchment">${esc(item.name||item.title||'esta inscrição')}</strong>?</p><div class="flex gap-2 mt-6"><button id="keepRecord" class="btn-muted py-3 flex-1 text-xs">Cancelar</button><button id="deleteRecord" class="py-3 flex-1 text-xs bg-rose-900/70 text-rose-100">Excluir</button></div>`);
+  document.getElementById('keepRecord').addEventListener('click',()=>showAdminList(key));
+  document.getElementById('deleteRecord').addEventListener('click',()=>{data[key]=data[key].filter(x=>x.id!==id);saveData();renderAll();toast('Registro removido.');showAdminList(key);});
+}
+function confirmReset(){
+  openModal('Restaurar dados padrão',`<p class="text-sm text-slate-300 leading-6">Todos os dados locais serão substituídos pelos registros padrão.</p><div class="flex gap-2 mt-6"><button id="cancelReset" class="btn-muted py-3 flex-1 text-xs">Manter dados</button><button id="doReset" class="py-3 flex-1 text-xs bg-rose-900/70 text-rose-100">Restaurar padrão</button></div>`);
+  document.getElementById('cancelReset').addEventListener('click',showAdminPanel);
+  document.getElementById('doReset').addEventListener('click',()=>{data=clone(DEFAULT_DATA);saveData();renderAll();toast('Dados padrão restaurados.');showAdminPanel();});
+}
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='valbruma-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Backup JSON exportado.');
+}
+function importBackup(event){
+  const file=event.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(reader.result);
+      if(!parsed||!['heroes','clans','relics','messages'].every(k=>Array.isArray(parsed[k])))throw new Error('Estrutura inválida');
+      data={heroes:parsed.heroes,clans:parsed.clans,relics:parsed.relics,messages:parsed.messages};
+      saveData();renderAll();toast('Backup importado com sucesso.');showAdminPanel();
+    }catch(err){toast('Arquivo inválido.','error');}
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.go)));
+document.querySelectorAll('[data-nav]').forEach(button=>button.addEventListener('click',e=>{e.preventDefault();setTab('inicio');}));
+document.getElementById('adminShortcut').addEventListener('click',()=>adminUnlocked?showAdminPanel():showLogin());
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalRoot').addEventListener('click',e=>{if(e.target.id==='modalRoot')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('heroSearch').addEventListener('input',renderHeroes);
+document.getElementById('heroFilter').addEventListener('change',renderHeroes);
+document.getElementById('messageSearch').addEventListener('input',renderMessages);
+document.getElementById('messageFilter').addEventListener('change',renderMessages);
+document.getElementById('visitorMessage').addEventListener('input',e=>document.getElementById('charCount').textContent=e.target.value.length+'/280');
+document.getElementById('messageForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('visitorName').value.trim();
+  const message=document.getElementById('visitorMessage').value.trim();
+  if(!name||!message){toast('Preencha seu nome e sua mensagem.','error');return;}
+  data.messages.unshift({id:uid('m'),name,title:document.getElementById('visitorTitle').value.trim(),category:document.getElementById('messageCategory').value,message,date:new Date().toISOString(),likes:0});
+  saveData();e.currentTarget.reset();document.getElementById('charCount').textContent='0/280';renderAll();toast('Sua inscrição foi gravada no Altar.');
+});
+document.getElementById('messageFeed').addEventListener('click',e=>{
+  const button=e.target.closest('[data-like]');if(!button)return;
+  const message=data.messages.find(m=>m.id===button.dataset.like);if(!message)return;
+  message.likes=(Number(message.likes)||0)+1;saveData();renderMessages();toast('Sua reverência foi registrada.');
+});
+
+renderAll();
+</script>
 </body>
 </html>
